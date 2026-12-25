@@ -55,7 +55,6 @@ class HomeHeader extends StatelessWidget {
                     ],
                   ),
                   GestureDetector(
-                    key: const Key('open-notifications'),
                     onTap: () => context.push('/notification'),
                     child: Container(
                       padding: const EdgeInsets.all(8),
@@ -67,6 +66,7 @@ class HomeHeader extends StatelessWidget {
                         Icons.notifications_outlined,
                         color: AppColors.surface,
                         size: 22,
+                        semanticLabel: 'Notifications',
                       ),
                     ),
                   ),

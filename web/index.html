@@ -1,46 +1,36 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
+  <!-- Replaced by the value of --base-href in `flutter build web`. -->
   <base href="$FLUTTER_BASE_HREF">
-
   <meta charset="UTF-8">
-  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
-
-  <!-- iOS meta tags & icons -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lajur demo: train ticketing app</title>
+  <meta name="description" content="Unofficial demo with sample data and simulated payments. Not affiliated with any train operator.">
+  <meta property="og:title" content="Lajur demo: train ticketing app">
+  <meta property="og:description" content="Unofficial demo with sample data and simulated payments.">
+  <meta property="og:image" content="https://arroziqi.github.io/mrt-clone/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffc629">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="mrt_clone">
+  <meta name="apple-mobile-web-app-title" content="Lajur demo">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="favicon.png"/>
-
-  <title>mrt_clone</title>
+  <link rel="icon" type="image/png" href="favicon.png">
   <link rel="manifest" href="manifest.json">
+  <style>
+    body { margin: 0; background: #edf0f4; }
+    #splash { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 18px; font: 600 15px/1.4 system-ui, sans-serif; color: #1b2432; }
+    #splash img { width: 64px; animation: pulse 1.2s ease-in-out infinite alternate; }
+    @keyframes pulse { to { opacity: .45; } }
+    @media (prefers-reduced-motion: reduce) { #splash img { animation: none; } }
+  </style>
 </head>
 <body>
-  <!--
-    You can customize the "flutter_bootstrap.js" script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
-
-    For more details:
-    * https://docs.flutter.dev/platform-integration/web/initialization
-  -->
+  <div id="splash"><img src="icons/Icon-192.png" alt="">Loading the demo…</div>
+  <noscript>This demo needs JavaScript.</noscript>
+  <script>
+    addEventListener('flutter-first-frame', () => document.getElementById('splash').remove());
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

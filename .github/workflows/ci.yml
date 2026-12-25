@@ -91,6 +91,7 @@ jobs:
           mkdir -p _site
           if [ -d site ]; then cp -R site/. _site/; fi
           cp -R build/web _site/demo
+          rm -f _site/demo/canvaskit/*.symbols _site/demo/canvaskit/*/*.symbols
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:

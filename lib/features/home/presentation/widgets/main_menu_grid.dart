@@ -55,9 +55,9 @@ class MainMenuGrid extends StatelessWidget {
             physics: const NeverScrollableScrollPhysics(),
             gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 4,
-              mainAxisSpacing: 16,
+              mainAxisSpacing: 8,
               crossAxisSpacing: 8,
-              childAspectRatio: 0.72,
+              childAspectRatio: 0.85,
             ),
             itemCount: _kMenuItems.length,
             itemBuilder: (_, i) {
