@@ -14,7 +14,8 @@ permissions:
   contents: read
 
 env:
-  FLUTTER_CHANNEL: stable
+  # Same release that produced pubspec.lock.
+  FLUTTER_VERSION: "3.44.0"
 
 jobs:
   analyze:
@@ -24,7 +25,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with:
-          channel: ${{ env.FLUTTER_CHANNEL }}
+          flutter-version: ${{ env.FLUTTER_VERSION }}
           cache: true
       - run: flutter --version
       - run: flutter pub get --enforce-lockfile
@@ -46,7 +47,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with:
-          channel: ${{ env.FLUTTER_CHANNEL }}
+          flutter-version: ${{ env.FLUTTER_VERSION }}
           cache: true
       - run: flutter pub get --enforce-lockfile
       - run: flutter test --dart-define=DEMO_MODE=${{ matrix.define }}
@@ -63,7 +64,7 @@ jobs:
           java-version: "17"
       - uses: subosito/flutter-action@v2
         with:
-          channel: ${{ env.FLUTTER_CHANNEL }}
+          flutter-version: ${{ env.FLUTTER_VERSION }}
           cache: true
       - run: flutter pub get --enforce-lockfile
       - run: flutter build apk --debug
@@ -76,7 +77,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with:
-          channel: ${{ env.FLUTTER_CHANNEL }}
+          flutter-version: ${{ env.FLUTTER_VERSION }}
           cache: true
       - run: flutter pub get --enforce-lockfile
       - name: Build the demo
