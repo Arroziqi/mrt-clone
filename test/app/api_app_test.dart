@@ -13,7 +13,7 @@ void main() {
   if (AppConfig.demoMode) return;
 
   testWidgets('starts signed out and asks the backend for schedules', (tester) async {
-    tester.view.physicalSize = const Size(390, 844);
+    tester.view.physicalSize = const Size(360, 740);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     Future<void> settle() async {

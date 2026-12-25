@@ -83,11 +83,13 @@ class _TicketSearchCardState extends State<TicketSearchCard> {
                 size: 14,
               ),
               const SizedBox(width: 4),
-              Text(
-                'Sample location: near ${kDefaultStation.name}',
-                style: AppTextStyle.bodySmall.copyWith(
-                  color: AppColors.surface.withValues(alpha: 0.85),
-                  fontSize: 11,
+              Flexible(
+                child: Text(
+                  'Sample location: near ${kDefaultStation.name}',
+                  style: AppTextStyle.bodySmall.copyWith(
+                    color: AppColors.surface.withValues(alpha: 0.85),
+                    fontSize: 11,
+                  ),
                 ),
               ),
             ],

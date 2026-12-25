@@ -98,7 +98,12 @@ class _StationSelectorSheetState extends State<StationSelectorSheet> {
                       child: const Icon(Icons.close, size: 24),
                     ),
                     const SizedBox(width: 12),
-                    Text(_title, style: AppTextStyle.title.copyWith(fontWeight: FontWeight.w700)),
+                    Expanded(
+                      child: Text(
+                        _title,
+                        style: AppTextStyle.title.copyWith(fontWeight: FontWeight.w700),
+                      ),
+                    ),
                   ],
                 ),
               ),

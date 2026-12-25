@@ -87,17 +87,20 @@ class _SchedulePageState extends State<SchedulePage> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text('Train departures from',
-                            style: AppTextStyle.bodySmall),
-                        const SizedBox(height: 2),
-                        Text(_station.name,
-                            style: AppTextStyle.title.copyWith(
-                                fontWeight: FontWeight.w900, fontSize: 20)),
-                      ],
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text('Train departures from',
+                              style: AppTextStyle.bodySmall),
+                          const SizedBox(height: 2),
+                          Text(_station.name,
+                              style: AppTextStyle.title.copyWith(
+                                  fontWeight: FontWeight.w900, fontSize: 20)),
+                        ],
+                      ),
                     ),
+                    const SizedBox(width: 12),
                     Text('Change',
                         style: AppTextStyle.bodySmall.copyWith(
                             color: AppColors.ink, fontWeight: FontWeight.w600)),
