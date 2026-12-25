@@ -25,6 +25,7 @@ class AppTheme {
       titleTextStyle: AppTextStyle.title.copyWith(color: AppColors.surface),
       iconTheme: const IconThemeData(color: AppColors.surface),
     ),
+    dividerTheme: const DividerThemeData(color: AppColors.border),
     cardTheme: CardThemeData(
       color: AppColors.surface,
       elevation: 0,

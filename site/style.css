@@ -62,7 +62,7 @@ code { font: 500 .88em "Overpass Mono", ui-monospace, monospace; }
 .running .start { visibility: hidden; }
 
 /* The route line leaves the sign and runs through the page */
-.rail { position: absolute; inset: auto 0 0; height: 10px; background: var(--red); }
+.rail { position: absolute; inset: auto 0 0; height: 10px; z-index: 2; background: var(--red); }
 
 section { padding-block: var(--gap); scroll-margin-top: 1rem; }
 .section-lede { margin-top: .9rem; max-width: 42rem; color: var(--ink-soft); font-size: 1.15rem; }
@@ -73,7 +73,8 @@ section { padding-block: var(--gap); scroll-margin-top: 1rem; }
 .line { --stop: 26px; list-style: none; padding: 0; margin-top: 3.2rem; display: grid; grid-template-columns: repeat(5, 1fr); }
 .line li { position: relative; padding: calc(var(--stop) + 1.3rem) 1.5rem 0 0; }
 .line li::before { content: ""; position: absolute; top: calc(var(--stop) / 2 - 5px); left: 0; right: 0; height: 10px; background: var(--red); }
-.line li:last-child::before { right: auto; width: var(--stop); }
+.line li:first-child::before { left: 8px; }
+.line li:last-child::before { right: auto; width: calc(var(--stop) / 2); }
 .line li::after { content: ""; position: absolute; top: 0; left: 0; width: var(--stop); height: var(--stop); border-radius: 50%; background: #fff; border: 6px solid var(--ink); }
 .line p { margin-top: .35rem; color: var(--ink-soft); }
 
@@ -134,7 +135,8 @@ footer p { max-width: 52rem; }
   .line { grid-template-columns: 1fr; margin-top: 2.2rem; }
   .line li { padding: 0 0 1.8rem 3rem; }
   .line li::before { top: 0; bottom: 0; right: auto; left: calc(var(--stop) / 2 - 5px); width: 10px; height: auto; }
-  .line li:last-child::before { width: 10px; bottom: auto; height: var(--stop); }
+  .line li:first-child::before { top: 8px; }
+  .line li:last-child::before { width: 10px; bottom: auto; height: calc(var(--stop) / 2); }
   .row { grid-template-columns: 1fr; }
   .row.head { display: none; }
   .row:nth-child(2) { border-top: 0; }

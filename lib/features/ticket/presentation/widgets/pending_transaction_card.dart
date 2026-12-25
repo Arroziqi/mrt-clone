@@ -83,7 +83,7 @@ class PendingTransactionCard extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Order #${transaction.orderId.length > 10 ? transaction.orderId.substring(transaction.orderId.length - 10) : transaction.orderId}',
+                            'Order ${transaction.orderId}',
                             style: AppTextStyle.bodySmall.copyWith(
                               color: AppColors.textSecondary,
                               fontSize: 11,
