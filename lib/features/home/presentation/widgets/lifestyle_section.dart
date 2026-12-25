@@ -19,7 +19,7 @@ class LifestyleSection extends StatelessWidget {
         // ── Lifestyle (tabbed banner) ─────────────────────────────────
         HomeSectionHeader(
           title: 'Lifestyle',
-          subtitle: 'Fulfill your lifestyle with MyMRTJ partners!',
+          subtitle: 'Things to do along the line.',
           onViewAll: () {},
         ),
         const SizedBox(height: 12),
@@ -50,7 +50,7 @@ class LifestyleSection extends StatelessWidget {
         HomeSectionHeader(
           title: 'Tourist attraction and Events',
           subtitle:
-              'View events and tourist attractions that you can visit using the MRT!',
+              'View events and tourist attractions that you can visit by train!',
           onViewAll: () {},
         ),
         const SizedBox(height: 12),
@@ -60,7 +60,7 @@ class LifestyleSection extends StatelessWidget {
         // ── Residential ───────────────────────────────────────────────
         HomeSectionHeader(
           title: 'Residential',
-          subtitle: 'Residential and co-living info near MRT stations.',
+          subtitle: 'Residential and co-living info near stations.',
           onViewAll: () {},
         ),
         const SizedBox(height: 12),
@@ -79,22 +79,22 @@ class _TicketPromoList extends StatelessWidget {
   Widget build(BuildContext context) {
     final promos = [
       _PromoData(
-        'Cashback Points 50%',
+        'Half-price trips with DISKON50',
         '50%',
         AppColors.accentYellow,
-        const Color(0xFF1565C0),
-        const Color(0xFF0D47A1),
+        AppColors.inkSoft,
+        AppColors.inkSoft,
       ),
       _PromoData(
-        'Cashback 100% blu',
-        '100%',
+        'Rp 3.000 off with HEMAT3K',
+        '3K',
         Colors.white,
         const Color(0xFF00838F),
         const Color(0xFF006064),
       ),
       _PromoData(
-        'Cashback 100% GoPay',
-        '100%',
+        'Weekend feeder bus',
+        'Free',
         Colors.white,
         const Color(0xFF1B5E20),
         const Color(0xFF2E7D32),
@@ -124,21 +124,21 @@ class _LifestylePromoList extends StatelessWidget {
   Widget build(BuildContext context) {
     final promos = [
       _PromoData(
-        'Diskon 45% Single Class Pilates',
-        '45%',
+        'Pottery class near Kampung Seni',
+        '20%',
         AppColors.accentYellow,
         const Color(0xFF4A3728),
         const Color(0xFF5D4037),
       ),
       _PromoData(
-        'Diskon 15% UP at Thamrin Nine',
+        'Rooftop garden at Menara Air',
         '15%',
         Colors.white,
         const Color(0xFF0277BD),
         const Color(0xFF01579B),
       ),
       _PromoData(
-        'Buy 1 Get 1 Nasi Goreng Semangat',
+        'Buy 1 get 1 at the station cafe',
         'B1G1',
         Colors.white,
         const Color(0xFFE65100),
@@ -169,27 +169,27 @@ class _TouristEventList extends StatelessWidget {
   Widget build(BuildContext context) {
     final events = [
       _EventData(
-        'ONE OK ROCK DETOX Asia Tour 2026',
+        'Harbour Jazz Evening',
         'Concert',
         const Color(0xFF1A1A2E),
         Icons.music_note,
       ),
       _EventData(
-        'Rips & Run 2026',
+        'Riverside Fun Run',
         'Sport',
         const Color(0xFF1B5E20),
         Icons.directions_run,
       ),
       _EventData(
-        'Symphony Worship Family',
+        'Family Orchestra Day',
         'Concert',
         const Color(0xFF4A148C),
         Icons.queue_music,
       ),
       _EventData(
-        'Wisata Edukasi MRT Jakarta',
+        'Behind the Scenes: Train Depot',
         'Education',
-        const Color(0xFF1565C0),
+        AppColors.inkSoft,
         Icons.school,
       ),
     ];
@@ -216,23 +216,23 @@ class _ResidentialList extends StatelessWidget {
   Widget build(BuildContext context) {
     final residentials = [
       _ResidentialData(
-        'Cove Taman Haji Nawi',
-        'PT Cove Living Indon...',
+        'Studio at Taman Angsana',
+        'Sample listing',
         const Color(0xFF795548),
       ),
       _ResidentialData(
-        'Cove Sixth8 Blok M',
-        'PT Cove Living Indon...',
+        'Loft at Kota Tengah',
+        'Sample listing',
         const Color(0xFF607D8B),
       ),
       _ResidentialData(
-        'Cove District Station M',
-        'PT Cove Living Indon...',
+        'Rooms at Pasar Lentera',
+        'Sample listing',
         const Color(0xFF546E7A),
       ),
       _ResidentialData(
-        'Rukita Wood Residence',
-        'Rukita',
+        'Suites at Teluk Mutiara',
+        'Sample listing',
         const Color(0xFF6D4C41),
       ),
     ];

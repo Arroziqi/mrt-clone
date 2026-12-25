@@ -17,7 +17,7 @@ class SchedulePage extends StatefulWidget {
 }
 
 class _SchedulePageState extends State<SchedulePage> {
-  MrtStation _station = kMrtStations.firstWhere((s) => s.name.contains('ASEAN'));
+  MrtStation _station = kDefaultStation;
 
   @override
   void initState() {
@@ -48,7 +48,7 @@ class _SchedulePageState extends State<SchedulePage> {
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: AppColors.primaryBlue,
+        backgroundColor: AppColors.ink,
         foregroundColor: Colors.white,
         elevation: 0,
         title: Text('Schedule',
@@ -59,15 +59,15 @@ class _SchedulePageState extends State<SchedulePage> {
         children: [
           // Location banner
           Container(
-            color: const Color(0xFFE8F4FD),
+            color: AppColors.inkTint,
             padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 16),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const Icon(Icons.near_me, color: AppColors.primaryBlue, size: 16),
+                const Icon(Icons.near_me, color: AppColors.ink, size: 16),
                 const SizedBox(width: 6),
-                Text('You are 1 km from ASEAN station',
-                    style: AppTextStyle.bodySmall.copyWith(color: AppColors.primaryBlue)),
+                Text('Sample location: near ${kDefaultStation.name}',
+                    style: AppTextStyle.bodySmall.copyWith(color: AppColors.ink)),
               ],
             ),
           ),
@@ -90,7 +90,7 @@ class _SchedulePageState extends State<SchedulePage> {
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Ratangga departure schedule from',
+                        Text('Train departures from',
                             style: AppTextStyle.bodySmall),
                         const SizedBox(height: 2),
                         Text(_station.name,
@@ -100,7 +100,7 @@ class _SchedulePageState extends State<SchedulePage> {
                     ),
                     Text('Change',
                         style: AppTextStyle.bodySmall.copyWith(
-                            color: AppColors.primaryBlue, fontWeight: FontWeight.w600)),
+                            color: AppColors.ink, fontWeight: FontWeight.w600)),
                   ],
                 ),
               ),
@@ -137,8 +137,8 @@ class _SchedulePageState extends State<SchedulePage> {
                               direction: north.direction,
                               nextTime: north.nextDeparture,
                               upcoming: north.upcoming,
-                              headerColor: AppColors.primaryBlue,
-                              headerColorEnd: const Color(0xFF1A73E8),
+                              headerColor: AppColors.ink,
+                              headerColorEnd: AppColors.inkSoft,
                             ),
                           )
                         else
@@ -152,8 +152,8 @@ class _SchedulePageState extends State<SchedulePage> {
                               direction: south.direction,
                               nextTime: south.nextDeparture,
                               upcoming: south.upcoming,
-                              headerColor: AppColors.primaryGreen,
-                              headerColorEnd: const Color(0xFF2E7D32),
+                              headerColor: AppColors.signal,
+                              headerColorEnd: AppColors.signalDeep,
                             ),
                           )
                         else

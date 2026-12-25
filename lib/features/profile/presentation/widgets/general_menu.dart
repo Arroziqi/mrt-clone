@@ -27,7 +27,7 @@ class GeneralMenu extends StatelessWidget {
         BlocBuilder<LanguageCubit, LanguageState>(
           builder: (context, langState) {
             return ListTileItem(
-              leading: const Icon(Icons.language, color: AppColors.primaryBlue, size: 28),
+              leading: const Icon(Icons.language, color: AppColors.ink, size: 28),
               title: 'Language',
               subtitle: '${langState.flagEmoji}  ${langState.displayName}',
               onTap: () => LanguageBottomSheet.show(context),
@@ -36,27 +36,27 @@ class GeneralMenu extends StatelessWidget {
         ),
         const Divider(indent: 24, endIndent: 24, height: 1),
         ListTileItem(
-          leading: const Icon(Icons.help_outline, color: AppColors.primaryBlue, size: 28),
+          leading: const Icon(Icons.help_outline, color: AppColors.ink, size: 28),
           title: 'Help',
           onTap: () => context.push('/help'),
         ),
         const Divider(indent: 24, endIndent: 24, height: 1),
         ListTileItem(
-          leading: const Icon(Icons.article_outlined, color: AppColors.primaryBlue, size: 28),
+          leading: const Icon(Icons.article_outlined, color: AppColors.ink, size: 28),
           title: 'Terms and Conditions',
           onTap: () => AppRouter.showTerms(context),
         ),
         const Divider(indent: 24, endIndent: 24, height: 1),
         ListTileItem(
-          leading: const Icon(Icons.privacy_tip_outlined, color: AppColors.primaryBlue, size: 28),
+          leading: const Icon(Icons.privacy_tip_outlined, color: AppColors.ink, size: 28),
           title: 'Privacy Policy',
           onTap: () => AppRouter.showPrivacyPolicy(context),
         ),
         const Divider(indent: 24, endIndent: 24, height: 1),
         ListTileItem(
-          leading: const Icon(Icons.system_update_outlined, color: AppColors.primaryBlue, size: 28),
+          leading: const Icon(Icons.system_update_outlined, color: AppColors.ink, size: 28),
           title: 'Application Version',
-          subtitle: '4.16.0',
+          subtitle: '1.0.0 (learning project)',
           trailing: const SizedBox.shrink(),
         ),
       ],

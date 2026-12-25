@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../config/theme/app_colors.dart';
 
-/// Animated MRT cityscape + train illustration.
+/// Animated cityscape + train illustration.
 /// Used as a bottom decoration on auth pages and ticket empty state.
 class CityTrainIllustration extends StatefulWidget {
   final double height;
@@ -50,8 +50,8 @@ class _CityTrainIllustrationState extends State<CityTrainIllustration>
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: [
-                    Color(0xFFE8F4FD),
-                    Color(0xFFDEEAF7),
+                    AppColors.inkTint,
+                    AppColors.inkTint,
                   ],
                 ),
               ),
@@ -70,7 +70,7 @@ class _CityTrainIllustrationState extends State<CityTrainIllustration>
               right: 0,
               child: Container(
                 height: 3,
-                color: AppColors.primaryBlue.withValues(alpha: 0.4),
+                color: AppColors.ink.withValues(alpha: 0.4),
               ),
             ),
             // Animated train
@@ -186,11 +186,11 @@ class _Train extends StatelessWidget {
     return Container(
       height: 16,
       decoration: BoxDecoration(
-        color: AppColors.primaryBlue,
+        color: AppColors.ink,
         borderRadius: BorderRadius.circular(4),
         boxShadow: [
           BoxShadow(
-            color: AppColors.primaryBlue.withValues(alpha: 0.3),
+            color: AppColors.ink.withValues(alpha: 0.3),
             blurRadius: 6,
             offset: const Offset(0, 2),
           ),
@@ -202,7 +202,7 @@ class _Train extends StatelessWidget {
           Container(
             width: 8,
             decoration: const BoxDecoration(
-              color: Color(0xFF003D8F),
+              color: AppColors.inkSoft,
               borderRadius: BorderRadius.horizontal(left: Radius.circular(4)),
             ),
             child: const Center(

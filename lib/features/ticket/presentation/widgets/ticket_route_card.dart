@@ -47,7 +47,7 @@ class TicketRouteCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(20),
                     border: Border.all(color: AppColors.border),
                   ),
-                  child: Text('One-way', style: AppTextStyle.bodySmall.copyWith(fontWeight: FontWeight.w600, color: AppColors.textPrimary)),
+                  child: Text(isRoundTrip ? 'Round-trip' : 'One-way', style: AppTextStyle.bodySmall.copyWith(fontWeight: FontWeight.w600, color: AppColors.textPrimary)),
                 ),
                 const SizedBox(width: 12),
                 Text(
@@ -66,7 +66,7 @@ class TicketRouteCard extends StatelessWidget {
                 // Dot-line connector
                 Column(
                   children: [
-                    Container(width: 10, height: 10, decoration: const BoxDecoration(color: AppColors.primaryGreen, shape: BoxShape.circle)),
+                    Container(width: 10, height: 10, decoration: const BoxDecoration(color: AppColors.success, shape: BoxShape.circle)),
                     Container(height: 28, width: 2, color: AppColors.border),
                     Container(width: 10, height: 10, decoration: const BoxDecoration(color: Colors.red, shape: BoxShape.circle)),
                   ],
@@ -113,14 +113,14 @@ class TicketRouteCard extends StatelessWidget {
                           shape: BoxShape.circle,
                           border: Border.all(color: AppColors.border),
                         ),
-                        child: const Icon(Icons.swap_vert, size: 18, color: AppColors.primaryBlue),
+                        child: const Icon(Icons.swap_vert, size: 18, color: AppColors.ink),
                       ),
                     ),
                     const SizedBox(height: 6),
                     Switch(
                       value: isRoundTrip,
                       onChanged: (_) => onToggleRoundTrip(),
-                      activeTrackColor: AppColors.primaryBlue,
+                      activeTrackColor: AppColors.ink,
                       materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                     ),
                     Text('Round-trip', style: AppTextStyle.bodySmall.copyWith(fontSize: 9)),
@@ -135,7 +135,7 @@ class TicketRouteCard extends StatelessWidget {
             margin: const EdgeInsets.fromLTRB(0, 0, 0, 0),
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
             decoration: const BoxDecoration(
-              color: AppColors.primaryBlue,
+              color: AppColors.ink,
               borderRadius: BorderRadius.vertical(bottom: Radius.circular(16)),
             ),
             child: Row(

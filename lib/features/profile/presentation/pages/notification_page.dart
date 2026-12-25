@@ -97,7 +97,7 @@ class _NotificationPageState extends State<NotificationPage>
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                 decoration: BoxDecoration(
-                  color: AppColors.primaryBlue,
+                  color: AppColors.ink,
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Text(
@@ -121,7 +121,7 @@ class _NotificationPageState extends State<NotificationPage>
               child: Text(
                 'Mark all read',
                 style: AppTextStyle.bodySmall.copyWith(
-                  color: AppColors.primaryBlue,
+                  color: AppColors.ink,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -147,7 +147,7 @@ class _NotificationPageState extends State<NotificationPage>
                       padding: const EdgeInsets.symmetric(
                           horizontal: 5, vertical: 1),
                       decoration: BoxDecoration(
-                        color: AppColors.primaryBlue,
+                        color: AppColors.ink,
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Text(
@@ -164,8 +164,8 @@ class _NotificationPageState extends State<NotificationPage>
               ),
             );
           }).toList(),
-          indicatorColor: AppColors.primaryBlue,
-          labelColor: AppColors.primaryBlue,
+          indicatorColor: AppColors.ink,
+          labelColor: AppColors.ink,
           unselectedLabelColor: AppColors.textSecondary,
           labelStyle: AppTextStyle.body.copyWith(fontWeight: FontWeight.w600),
         ),
@@ -176,7 +176,7 @@ class _NotificationPageState extends State<NotificationPage>
                 illustration: const NotificationIllustration(),
                 heading: 'No notifications',
                 subtitle:
-                    'There are no notifications here yet. Please wait for the latest news from us, MRT friends.',
+                    'There are no notifications here yet. Please wait for the latest news from us.',
               ),
             )
           : ListView.separated(
@@ -206,7 +206,7 @@ class _NotificationDetailSheet extends StatelessWidget {
       case NotificationCategory.promo:
         return const Color(0xFFFFF3E0);
       case NotificationCategory.info:
-        return const Color(0xFFE3F2FD);
+        return AppColors.inkTint;
       case NotificationCategory.all:
         return AppColors.background;
     }
@@ -217,7 +217,7 @@ class _NotificationDetailSheet extends StatelessWidget {
       case NotificationCategory.promo:
         return const Color(0xFFF57C00);
       case NotificationCategory.info:
-        return AppColors.primaryBlue;
+        return AppColors.ink;
       case NotificationCategory.all:
         return AppColors.textSecondary;
     }

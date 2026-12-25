@@ -1,4 +1,4 @@
-/// Static FAQ data for the MRT Jakarta app.
+/// Static FAQ data for the app.
 library;
 
 /// Each [FaqCategory] has a display [label] and a list of [FaqItem]s.
@@ -18,65 +18,57 @@ class FaqCategory {
 
 const List<FaqCategory> faqCategories = [
   FaqCategory(
-    label: 'Umum',
+    label: 'General',
     items: [
       FaqItem(
-        question: 'Bagaimana apabila saya masih ada pertanyaan dan atau kendala yang terjadi?',
-        answer: 'Anda dapat menghubungi tim MRT Jakarta melalui menu Contact Us atau mengirim email ke info@jakartamrt.co.id.',
+        question: 'Is this an official train operator app?',
+        answer: 'No. It is an unofficial learning project and is not affiliated with MRT Jakarta or any other operator. Its tickets are not valid for travel.',
       ),
       FaqItem(
-        question: 'Bagaimana cara mengisi saldo di setiap penyedia jasa sistem pembayaran terdaftar?',
-        answer: 'Anda dapat mengisi saldo melalui aplikasi masing-masing penyedia pembayaran yang sudah terdaftar, seperti GoPay, OVO, dan lainnya.',
+        question: 'Which stations can I choose?',
+        answer: 'There are 16 stations on one line. Open Schedule to see the next trains in both directions.',
       ),
     ],
   ),
   FaqCategory(
-    label: 'Pembelian Tiket Elektronik',
+    label: 'Tickets',
     items: [
       FaqItem(
-        question: 'Kenapa transaksi gagal walaupun saldo cukup setelah melakukan pembelian berulang kali?',
-        answer: '"Transaksi yg berulang dan mencurigakan dapat menyebabkan pemblokiran transaksi dan kegagalan pembayaran pada mitra QR silakan melakukan pengecekan dengan mitra pembayaran"',
+        question: 'How do I buy a ticket?',
+        answer: 'Choose the two stations on the home page, set the passengers, add a voucher if you have one, then pay.',
       ),
       FaqItem(
-        question: 'Apa yang harus Saya lakukan ketika Tiket tidak berhasil dibayar?',
-        answer: 'Pastikan saldo Anda mencukupi dan koneksi internet stabil. Jika masalah berlanjut, hubungi customer service kami.',
+        question: 'How is the fare calculated?',
+        answer: 'Rp 1.000 per station, with a minimum of Rp 3.000. A round-trip costs twice as much, and travel protection adds Rp 1.000 per passenger.',
       ),
       FaqItem(
-        question: 'Berapa lama waktu kadaluarsa Tiket?',
-        answer: 'Tiket elektronik berlaku selama 24 jam sejak pembelian. Pastikan Anda menggunakannya sebelum kadaluarsa.',
+        question: 'How long is a ticket valid?',
+        answer: 'For 24 hours after payment.',
       ),
       FaqItem(
-        question: 'Bagaimana cara mengajukan refund?',
-        answer: 'Refund dapat diajukan melalui menu Bantuan > Contact Us dalam aplikasi MyMRTJ dengan melampirkan bukti transaksi.',
+        question: 'What do the ticket statuses mean?',
+        answer: '"Active" is ready to use, "Used" has been used, and "Expired" is past its validity or was never paid.',
       ),
       FaqItem(
-        question: 'Bagaimana cara mengganti Stasiun Tujuan?',
-        answer: 'Perubahan stasiun tujuan tidak dapat dilakukan setelah tiket diterbitkan. Anda perlu membeli tiket baru.',
+        question: 'Where are the tickets I bought?',
+        answer: 'In the Ticket tab. Past orders are under History.',
       ),
       FaqItem(
-        question: 'Apa arti status pada tiket?',
-        answer: 'Status "Active" berarti tiket siap digunakan. "Used" berarti tiket sudah dipakai. "Expired" berarti tiket sudah kadaluarsa.',
-      ),
-      FaqItem(
-        question: 'Bagaimana cara melihat tiket yang sudah dibeli?',
-        answer: 'Tiket yang sudah dibeli dapat dilihat di tab Tiket pada halaman utama aplikasi MyMRTJ.',
-      ),
-      FaqItem(
-        question: 'Bagaimana cara pembelian Tiket Elektronik Ratangga?',
-        answer: 'Buka aplikasi MyMRTJ, pilih menu Beli Tiket, pilih stasiun asal dan tujuan, pilih metode pembayaran, lalu konfirmasi pembelian.',
+        question: 'Can I change the destination?',
+        answer: 'Not after payment. Buy a new ticket instead.',
       ),
     ],
   ),
   FaqCategory(
-    label: 'Payment Method',
+    label: 'Payment',
     items: [
       FaqItem(
-        question: 'Metode pembayaran apa saja yang tersedia?',
-        answer: 'MyMRTJ mendukung berbagai metode pembayaran seperti GoPay, AstraPay, i.saku, Kredivo, Yup, serta Virtual Account bank.',
+        question: 'How does payment work?',
+        answer: 'The app opens an invoice and waits for the result. In the demo the invoice is simulated and no money moves.',
       ),
       FaqItem(
-        question: 'Bagaimana cara menghubungkan dompet digital saya?',
-        answer: 'Buka menu Profile > Payment, lalu aktifkan toggle pada dompet digital yang ingin dihubungkan dan ikuti instruksi selanjutnya.',
+        question: 'What happens if I leave before paying?',
+        answer: 'The order stays under Pending Payment in the Ticket tab until it is paid or expires.',
       ),
     ],
   ),

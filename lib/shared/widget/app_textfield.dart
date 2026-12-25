@@ -6,6 +6,7 @@ class AppTextField extends StatelessWidget {
   final String? hint;
   final String? label;
   final bool obscureText;
+  final bool readOnly;
   final String? prefixText;
   final TextEditingController? controller;
   final TextInputType? keyboardType;
@@ -15,6 +16,7 @@ class AppTextField extends StatelessWidget {
     this.hint,
     this.label,
     this.obscureText = false,
+    this.readOnly = false,
     this.prefixText,
     this.controller,
     this.keyboardType,
@@ -35,6 +37,7 @@ class AppTextField extends StatelessWidget {
         TextField(
           controller: controller,
           obscureText: obscureText,
+          readOnly: readOnly,
           keyboardType: keyboardType,
           style: AppTextStyle.body.copyWith(color: AppColors.textPrimary),
           decoration: InputDecoration(

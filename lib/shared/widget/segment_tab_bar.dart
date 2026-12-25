@@ -34,7 +34,7 @@ class SegmentTabBar extends StatelessWidget {
                 duration: const Duration(milliseconds: 200),
                 decoration: BoxDecoration(
                   color: isSelected
-                      ? const Color(0xFFDEEAF7)
+                      ? AppColors.inkTint
                       : Colors.transparent,
                   borderRadius: BorderRadius.circular(8),
                 ),
@@ -46,7 +46,7 @@ class SegmentTabBar extends StatelessWidget {
                   style: AppTextStyle.body.copyWith(
                     fontWeight: FontWeight.w600,
                     color: isSelected
-                        ? AppColors.primaryBlue
+                        ? AppColors.ink
                         : AppColors.textSecondary,
                   ),
                 ),

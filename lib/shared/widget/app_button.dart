@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../../config/theme/app_colors.dart';
 import '../../config/theme/app_text_style.dart';
 
-enum AppButtonVariant { primaryBlue, primaryGreen, lightBlue, lightGreen, logout, social }
+enum AppButtonVariant { primary, action, softPrimary, softAction, logout, social }
 
 class AppButton extends StatelessWidget {
   final String text;
@@ -14,7 +14,7 @@ class AppButton extends StatelessWidget {
     super.key,
     required this.text,
     required this.onPressed,
-    this.variant = AppButtonVariant.primaryBlue,
+    this.variant = AppButtonVariant.primary,
     this.iconPath,
   });
 
@@ -25,21 +25,21 @@ class AppButton extends StatelessWidget {
     BorderSide borderSide = BorderSide.none;
 
     switch (variant) {
-      case AppButtonVariant.primaryBlue:
-        bgColor = AppColors.primaryBlue;
+      case AppButtonVariant.primary:
+        bgColor = AppColors.ink;
         textColor = AppColors.surface;
         break;
-      case AppButtonVariant.primaryGreen:
-        bgColor = AppColors.primaryGreen;
+      case AppButtonVariant.action:
+        bgColor = AppColors.signal;
         textColor = AppColors.surface;
         break;
-      case AppButtonVariant.lightBlue:
-        bgColor = const Color(0xFFEAF2F9); // Light blue from design
-        textColor = AppColors.primaryBlue;
+      case AppButtonVariant.softPrimary:
+        bgColor = AppColors.inkTint;
+        textColor = AppColors.ink;
         break;
-      case AppButtonVariant.lightGreen:
-        bgColor = const Color(0xFFE8F5E9); // Light green from design
-        textColor = AppColors.primaryGreen;
+      case AppButtonVariant.softAction:
+        bgColor = AppColors.signalTint;
+        textColor = AppColors.signal;
         break;
       case AppButtonVariant.logout:
         bgColor = AppColors.logoutBg;

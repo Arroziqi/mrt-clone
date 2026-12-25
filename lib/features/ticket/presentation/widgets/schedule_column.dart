@@ -17,7 +17,7 @@ class ScheduleColumn extends StatelessWidget {
     required this.nextTime,
     required this.upcoming,
     required this.headerColor,
-    this.headerColorEnd = const Color(0xFF0D47A1),
+    this.headerColorEnd = AppColors.inkSoft,
   });
 
   @override
@@ -83,7 +83,7 @@ class ScheduleColumn extends StatelessWidget {
                 child: Text(
                   t,
                   style: AppTextStyle.body.copyWith(
-                    color: AppColors.primaryBlue,
+                    color: AppColors.ink,
                     fontWeight: FontWeight.w600,
                   ),
                 ),

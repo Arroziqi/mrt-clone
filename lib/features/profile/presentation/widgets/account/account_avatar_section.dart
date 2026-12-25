@@ -4,7 +4,7 @@ import '../../../../../config/theme/app_text_style.dart';
 
 
 /// Avatar section at the top of the Account/Change Profile page.
-/// Displays a circular MRT mascot avatar and a "Change photo" link below.
+/// Displays a circular Mascot avatar and a "Change photo" link below.
 class AccountAvatarSection extends StatelessWidget {
   const AccountAvatarSection({super.key});
 
@@ -18,7 +18,7 @@ class AccountAvatarSection extends StatelessWidget {
               width: 96,
               height: 96,
               decoration: const BoxDecoration(
-                color: Color(0xFFDEEAF7),
+                color: AppColors.inkTint,
                 shape: BoxShape.circle,
               ),
               child: ClipOval(
@@ -33,7 +33,7 @@ class AccountAvatarSection extends StatelessWidget {
           child: Text(
             'Change photo',
             style: AppTextStyle.body.copyWith(
-              color: AppColors.primaryBlue,
+              color: AppColors.ink,
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -47,7 +47,7 @@ class _MascotAvatar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: const Color(0xFFDEEAF7),
+      color: AppColors.inkTint,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
@@ -86,11 +86,11 @@ class _MascotAvatar extends StatelessWidget {
               ],
             ),
           ),
-          // MRT stripe
+          // Stripe
           Container(
             width: 60,
             height: 14,
-            color: AppColors.primaryBlue,
+            color: AppColors.ink,
           ),
         ],
       ),

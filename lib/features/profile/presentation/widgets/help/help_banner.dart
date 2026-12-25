@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import '../../../../../config/theme/app_colors.dart';
 import '../../../../../config/theme/app_text_style.dart';
 
-/// Full-width blue illustrated banner for the Help page.
-/// Shows "Butuh Bantuan?" heading and DINA description.
+/// Full-width illustrated banner for the Help page.
+/// Shows a heading and a short description.
 class HelpBanner extends StatelessWidget {
   const HelpBanner({super.key});
 
@@ -11,12 +11,12 @@ class HelpBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      color: AppColors.primaryBlue,
+      color: AppColors.ink,
       padding: const EdgeInsets.fromLTRB(24, 24, 0, 24),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
-          _DinaIllustration(),
+          _AssistantIllustration(),
           const SizedBox(width: 16),
           Expanded(child: _BannerText()),
         ],
@@ -34,7 +34,7 @@ class _BannerText extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Butuh\nBantuan?',
+            'Need\nhelp?',
             style: AppTextStyle.headline.copyWith(
               color: Colors.white,
               fontWeight: FontWeight.w800,
@@ -47,12 +47,7 @@ class _BannerText extends StatelessWidget {
             text: TextSpan(
               style: AppTextStyle.bodySmall.copyWith(color: Colors.white70),
               children: const [
-                TextSpan(text: 'Hubungi '),
-                TextSpan(
-                  text: 'DINA',
-                  style: TextStyle(fontWeight: FontWeight.w700, color: Colors.white),
-                ),
-                TextSpan(text: '\nDigital Intelligent Assistant\nMRT Jakarta'),
+                TextSpan(text: 'Start with the questions people ask most.'),
               ],
             ),
           ),
@@ -62,14 +57,14 @@ class _BannerText extends StatelessWidget {
   }
 }
 
-class _DinaIllustration extends StatelessWidget {
+class _AssistantIllustration extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
       width: 110,
       height: 140,
       decoration: BoxDecoration(
-        color: const Color(0xFF1565C0),
+        color: AppColors.inkSoft,
         borderRadius: const BorderRadius.only(
           topLeft: Radius.circular(12),
           topRight: Radius.circular(12),
@@ -112,14 +107,14 @@ class _DinaIllustration extends StatelessWidget {
             width: 80,
             height: 60,
             decoration: const BoxDecoration(
-              color: Color(0xFF1A237E),
+              color: AppColors.inkSoft,
               borderRadius: BorderRadius.only(
                 topLeft: Radius.circular(8),
                 topRight: Radius.circular(8),
               ),
             ),
             child: const Center(
-              child: Text('MRT', style: TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.bold)),
+              child: Text('HELP', style: TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.bold)),
             ),
           ),
         ],

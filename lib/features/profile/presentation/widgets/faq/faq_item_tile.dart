@@ -48,7 +48,7 @@ class _FaqItemTileState extends State<FaqItemTile> {
                 widget.item.question,
                 style: AppTextStyle.body.copyWith(
                   fontWeight: FontWeight.w700,
-                  color: _expanded ? AppColors.primaryBlue : AppColors.textPrimary,
+                  color: _expanded ? AppColors.ink : AppColors.textPrimary,
                 ),
               ),
               if (_expanded) ...[

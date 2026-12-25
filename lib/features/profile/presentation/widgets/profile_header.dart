@@ -1,16 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../config/theme/app_colors.dart';
 import '../../../../config/theme/app_text_style.dart';
+import '../../../auth/presentation/bloc/auth_bloc.dart';
+import '../../../auth/presentation/bloc/auth_state.dart';
 
 class ProfileHeader extends StatelessWidget {
   const ProfileHeader({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final state = context.watch<AuthBloc>().state;
+    final user = state is Authenticated ? state.user : null;
+
     return Container(
       width: double.infinity,
       decoration: const BoxDecoration(
-        color: AppColors.primaryBlue,
+        color: AppColors.ink,
         borderRadius: BorderRadius.only(
           bottomLeft: Radius.circular(32),
           bottomRight: Radius.circular(32),
@@ -30,7 +36,7 @@ class ProfileHeader extends StatelessWidget {
                   shape: BoxShape.rectangle,
                   borderRadius: BorderRadius.circular(16),
                 ),
-                child: const Icon(Icons.person, color: AppColors.primaryBlue, size: 40),
+                child: const Icon(Icons.person, color: AppColors.ink, size: 40),
               ),
               const SizedBox(width: 16),
               Expanded(
@@ -38,16 +44,16 @@ class ProfileHeader extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Ahmad Arroziqi',
+                      user?.fullName ?? '',
                       style: AppTextStyle.title.copyWith(color: AppColors.surface, fontWeight: FontWeight.w700),
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      '+6285179876206',
+                      user == null ? '' : '+62${user.phoneNumber}',
                       style: AppTextStyle.bodySmall.copyWith(color: AppColors.surface.withValues(alpha: 0.9)),
                     ),
                     Text(
-                      'ahmadarroziqi@gmail.com',
+                      user?.email ?? '',
                       style: AppTextStyle.bodySmall.copyWith(color: AppColors.surface.withValues(alpha: 0.9)),
                     ),
                   ],

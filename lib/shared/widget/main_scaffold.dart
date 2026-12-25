@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'app_bottom_nav.dart';
 import '../../features/home/presentation/pages/home_page.dart';
+import '../../features/ticket/presentation/bloc/ticket/ticket_cubit.dart';
 import '../../features/ticket/presentation/pages/ticket_page.dart';
 import '../../features/subscription/presentation/pages/subscription_empty_page.dart';
 import '../../features/profile/presentation/pages/profile_wrapper.dart';
@@ -26,6 +28,8 @@ class _MainScaffoldState extends State<MainScaffold> {
     setState(() {
       _currentIndex = index;
     });
+    // The tab stays alive in the IndexedStack, so reload it to show new purchases.
+    if (_pages[index] is TicketPage) context.read<TicketCubit>().refresh();
   }
 
   @override

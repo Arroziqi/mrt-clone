@@ -22,18 +22,18 @@ class _PaymentPageState extends State<PaymentPage>
   late final TabController _tabController;
 
   final _ewallets = [
-    _PaymentMethod(name: 'AstraPay', icon: Icons.account_balance_wallet, iconColor: const Color(0xFF1565C0), connected: false),
-    _PaymentMethod(name: 'i.saku', icon: Icons.wallet, iconColor: const Color(0xFF5C6BC0), connected: false),
-    _PaymentMethod(name: 'Kredivo', icon: Icons.credit_card, iconColor: const Color(0xFF00897B), connected: false),
-    _PaymentMethod(name: 'GoPay', icon: Icons.payments_outlined, iconColor: const Color(0xFF00BCD4), connected: false),
-    _PaymentMethod(name: 'Yup', icon: Icons.account_balance_wallet_outlined, iconColor: Colors.red, connected: false),
+    _PaymentMethod(name: 'Wallet A', icon: Icons.account_balance_wallet, iconColor: AppColors.inkSoft, connected: false),
+    _PaymentMethod(name: 'Wallet B', icon: Icons.wallet, iconColor: const Color(0xFF5C6BC0), connected: false),
+    _PaymentMethod(name: 'Pay Later', icon: Icons.credit_card, iconColor: const Color(0xFF00897B), connected: false),
+    _PaymentMethod(name: 'Wallet C', icon: Icons.payments_outlined, iconColor: const Color(0xFF00BCD4), connected: false),
+    _PaymentMethod(name: 'Wallet D', icon: Icons.account_balance_wallet_outlined, iconColor: Colors.red, connected: false),
   ];
 
   final _banks = [
-    _PaymentMethod(name: 'BCA Virtual Account', icon: Icons.account_balance, iconColor: const Color(0xFF1565C0), connected: false),
-    _PaymentMethod(name: 'Mandiri Virtual Account', icon: Icons.account_balance, iconColor: const Color(0xFFF57F17), connected: false),
-    _PaymentMethod(name: 'BNI Virtual Account', icon: Icons.account_balance, iconColor: const Color(0xFF6A1B9A), connected: false),
-    _PaymentMethod(name: 'BRI Virtual Account', icon: Icons.account_balance, iconColor: const Color(0xFF1565C0), connected: false),
+    _PaymentMethod(name: 'Bank A Virtual Account', icon: Icons.account_balance, iconColor: AppColors.inkSoft, connected: false),
+    _PaymentMethod(name: 'Bank B Virtual Account', icon: Icons.account_balance, iconColor: const Color(0xFFF57F17), connected: false),
+    _PaymentMethod(name: 'Bank C Virtual Account', icon: Icons.account_balance, iconColor: const Color(0xFF6A1B9A), connected: false),
+    _PaymentMethod(name: 'Bank D Virtual Account', icon: Icons.account_balance, iconColor: AppColors.inkSoft, connected: false),
   ];
 
   @override
@@ -53,7 +53,7 @@ class _PaymentPageState extends State<PaymentPage>
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: AppColors.primaryBlue,
+        backgroundColor: AppColors.ink,
         foregroundColor: Colors.white,
         elevation: 0,
         title: Text('Payment',
@@ -68,7 +68,7 @@ class _PaymentPageState extends State<PaymentPage>
             child: Container(
               height: 48,
               decoration: BoxDecoration(
-                color: const Color(0xFFE8F0FB),
+                color: AppColors.inkTint,
                 borderRadius: BorderRadius.circular(12),
               ),
               child: TabBar(
@@ -80,7 +80,7 @@ class _PaymentPageState extends State<PaymentPage>
                 ),
                 indicatorSize: TabBarIndicatorSize.tab,
                 dividerColor: Colors.transparent,
-                labelColor: AppColors.primaryBlue,
+                labelColor: AppColors.ink,
                 unselectedLabelColor: AppColors.textSecondary,
                 labelStyle: AppTextStyle.body.copyWith(fontWeight: FontWeight.w600),
                 tabs: const [
@@ -149,7 +149,7 @@ class _MethodList extends StatelessWidget {
             trailing: Switch(
               value: m.connected,
               onChanged: (v) => onToggle(i, v),
-              activeTrackColor: AppColors.primaryBlue,
+              activeTrackColor: AppColors.ink,
             ),
           ),
         );

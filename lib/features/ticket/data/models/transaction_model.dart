@@ -9,6 +9,9 @@ class TransactionModel {
   final double finalAmount;
   final String? voucherCode;
   final String? paymentType;
+
+  /// Where an unpaid order can still be paid, if the backend sends it.
+  final String? invoiceUrl;
   final TicketModel? ticket;
   final DateTime? paidAt;
   final DateTime? expiredAt;
@@ -23,6 +26,7 @@ class TransactionModel {
     required this.finalAmount,
     this.voucherCode,
     this.paymentType,
+    this.invoiceUrl,
     this.ticket,
     this.paidAt,
     this.expiredAt,
@@ -39,6 +43,7 @@ class TransactionModel {
       finalAmount: (json['finalAmount'] as num?)?.toDouble() ?? 0.0,
       voucherCode: json['voucherCode'],
       paymentType: json['paymentType'],
+      invoiceUrl: json['invoiceUrl'] ?? json['xenditInvoiceUrl'],
       ticket: json['ticket'] != null && json['ticket'] is Map<String, dynamic>
           ? TicketModel.fromJson(json['ticket'])
           : null,

@@ -65,19 +65,19 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   }
 
   Future<void> _onProfileUpdated(ProfileUpdated event, Emitter<AuthState> emit) async {
+    final previous = state;
     try {
       final updatedUser = await _authRepository.updateProfile(event.user);
       emit(Authenticated(user: updatedUser));
     } catch (e) {
       emit(AuthError(message: e.toString()));
       // Re-emit previous authenticated state to preserve UI if we have it
-      if (state is Authenticated) {
-        emit(state);
-      }
+      if (previous is Authenticated) emit(previous);
     }
   }
 
   Future<void> _onAccountDeleted(AccountDeleted event, Emitter<AuthState> emit) async {
+    final previous = state;
     emit(AuthLoading());
     try {
       await _authRepository.deleteAccount();
@@ -85,9 +85,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     } catch (e) {
       emit(AuthError(message: e.toString()));
       // Stay authenticated if delete fails
-      if (state is Authenticated) {
-        emit(state);
-      }
+      if (previous is Authenticated) emit(previous);
     }
   }
 

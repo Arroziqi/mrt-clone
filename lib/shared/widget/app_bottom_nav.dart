@@ -19,7 +19,7 @@ class AppBottomNav extends StatelessWidget {
       onTap: onTap,
       type: BottomNavigationBarType.fixed,
       backgroundColor: AppColors.surface,
-      selectedItemColor: AppColors.primaryGreen,
+      selectedItemColor: AppColors.signal,
       unselectedItemColor: AppColors.textSecondary,
       selectedLabelStyle: AppTextStyle.bodySmall.copyWith(
         fontWeight: FontWeight.w600,

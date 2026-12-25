@@ -6,7 +6,9 @@ class ApiClient {
   final Dio _dio;
   final TokenStorage _tokenStorage;
 
-  ApiClient({required this._tokenStorage})
+  /// [httpClientAdapter] replaces the network layer; the demo and the tests use
+  /// it to answer requests in memory.
+  ApiClient({required this._tokenStorage, HttpClientAdapter? httpClientAdapter})
       : _dio = Dio(
           BaseOptions(
             baseUrl: ApiConfig.baseUrl,
@@ -17,6 +19,7 @@ class ApiClient {
             },
           ),
         ) {
+    if (httpClientAdapter != null) _dio.httpClientAdapter = httpClientAdapter;
     _dio.interceptors.add(
       InterceptorsWrapper(
         onRequest: (options, handler) async {

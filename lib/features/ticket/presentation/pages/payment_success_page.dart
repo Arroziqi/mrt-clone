@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../config/app_config.dart';
 import '../../../../config/theme/app_colors.dart';
 import '../../../../config/theme/app_text_style.dart';
 import '../../../../shared/models/mrt_station.dart';
@@ -41,7 +42,7 @@ class PaymentSuccessPage extends StatelessWidget {
                 ),
                 child: const Icon(
                   Icons.check_circle_rounded,
-                  color: AppColors.primaryGreen,
+                  color: AppColors.success,
                   size: 48,
                 ),
               ),
@@ -83,7 +84,7 @@ class PaymentSuccessPage extends StatelessWidget {
                     Container(
                       width: double.infinity,
                       decoration: const BoxDecoration(
-                        color: AppColors.primaryBlue,
+                        color: AppColors.ink,
                         borderRadius: BorderRadius.vertical(top: Radius.circular(15)),
                       ),
                       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
@@ -91,7 +92,7 @@ class PaymentSuccessPage extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            'MRT JAKARTA TICKET',
+                            '${AppConfig.appName.toUpperCase()} TICKET',
                             style: AppTextStyle.bodySmall.copyWith(
                               color: Colors.white,
                               fontWeight: FontWeight.w800,
@@ -141,7 +142,7 @@ class PaymentSuccessPage extends StatelessWidget {
                                   ],
                                 ),
                               ),
-                              const Icon(Icons.arrow_forward, color: AppColors.primaryBlue, size: 20),
+                              const Icon(Icons.arrow_forward, color: AppColors.ink, size: 20),
                               Expanded(
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.end,
@@ -205,7 +206,7 @@ class PaymentSuccessPage extends StatelessWidget {
                           Column(
                             children: [
                               Text(
-                                'SCAN AT TURNSTILE GATE',
+                                AppConfig.demoMode ? 'SAMPLE, NOT VALID FOR TRAVEL' : 'SCAN AT TURNSTILE GATE',
                                 style: AppTextStyle.bodySmall.copyWith(
                                   color: AppColors.textSecondary,
                                   fontWeight: FontWeight.w700,
@@ -236,7 +237,7 @@ class PaymentSuccessPage extends StatelessWidget {
                               ),
                               const SizedBox(height: 8),
                               Text(
-                                'MRT-TICKET-$orderId'.toUpperCase(),
+                                orderId.toUpperCase(),
                                 style: AppTextStyle.bodySmall.copyWith(
                                   letterSpacing: 2,
                                   color: AppColors.textSecondary,
@@ -258,7 +259,7 @@ class PaymentSuccessPage extends StatelessWidget {
                   // Navigate to root `/` which is home screen, popping other routes
                   Navigator.of(context).popUntil((route) => route.isFirst);
                 },
-                variant: AppButtonVariant.primaryBlue,
+                variant: AppButtonVariant.primary,
               ),
               const SizedBox(height: 24),
             ],

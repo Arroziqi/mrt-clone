@@ -84,7 +84,7 @@ class _TicketSearchCardState extends State<TicketSearchCard> {
               ),
               const SizedBox(width: 4),
               Text(
-                'You are 1 km from ASEAN station',
+                'Sample location: near ${kDefaultStation.name}',
                 style: AppTextStyle.bodySmall.copyWith(
                   color: AppColors.surface.withValues(alpha: 0.85),
                   fontSize: 11,
@@ -120,7 +120,7 @@ class _TicketSearchCardState extends State<TicketSearchCard> {
                         width: 10,
                         height: 10,
                         decoration: const BoxDecoration(
-                          color: AppColors.primaryGreen,
+                          color: AppColors.success,
                           shape: BoxShape.circle,
                         ),
                       ),
@@ -167,7 +167,7 @@ class _TicketSearchCardState extends State<TicketSearchCard> {
                       ),
                       child: const Icon(
                         Icons.swap_vert,
-                        color: AppColors.primaryBlue,
+                        color: AppColors.ink,
                         size: 20,
                       ),
                     ),
@@ -186,7 +186,7 @@ class _TicketSearchCardState extends State<TicketSearchCard> {
                     },
                   );
                 },
-                variant: AppButtonVariant.primaryGreen,
+                variant: AppButtonVariant.action,
               ),
             ],
           ),

@@ -15,7 +15,7 @@ enum StationSelectorMode {
   radio,
 }
 
-/// A bottom-sheet that lets the user pick an MRT station.
+/// A bottom-sheet that lets the user pick a station.
 /// Returns the selected [MrtStation] via [Navigator.pop].
 class StationSelectorSheet extends StatefulWidget {
   final StationSelectorMode mode;
@@ -35,6 +35,7 @@ class StationSelectorSheet extends StatefulWidget {
 
 class _StationSelectorSheetState extends State<StationSelectorSheet> {
   MrtStation? _selected;
+  String _query = '';
 
   @override
   void initState() {
@@ -48,12 +49,19 @@ class _StationSelectorSheetState extends State<StationSelectorSheet> {
         StationSelectorMode.radio => 'Select Station',
       };
 
-  List<MrtStation> get _stations => widget.mode == StationSelectorMode.destination
-      ? kMrtStations.where((s) => s != widget.departureStation).toList()
-      : kMrtStations;
+  List<MrtStation> get _stations {
+    final query = _query.trim().toLowerCase();
+    final departure =
+        widget.mode == StationSelectorMode.destination ? widget.departureStation : null;
+    return [
+      for (final s in kMrtStations)
+        if (s != departure && s.name.toLowerCase().contains(query)) s,
+    ];
+  }
 
   @override
   Widget build(BuildContext context) {
+    final stations = _stations;
     return DraggableScrollableSheet(
       expand: false,
       initialChildSize: 0.85,
@@ -98,16 +106,31 @@ class _StationSelectorSheetState extends State<StationSelectorSheet> {
               if (widget.mode == StationSelectorMode.destination &&
                   widget.departureStation != null)
                 _DepartureBanner(station: widget.departureStation!),
-              const SizedBox(height: 8),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 8, 20, 8),
+                child: TextField(
+                  onChanged: (value) => setState(() => _query = value),
+                  style: AppTextStyle.body,
+                  decoration: const InputDecoration(
+                    hintText: 'Search stations',
+                    prefixIcon: Icon(Icons.search, color: AppColors.textSecondary),
+                  ),
+                ),
+              ),
+              if (stations.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: Text('No station matches "$_query".', style: AppTextStyle.body),
+                ),
               // Station list
               Expanded(
                 child: ListView.separated(
                   controller: scrollController,
-                  itemCount: _stations.length,
+                  itemCount: stations.length,
                   separatorBuilder: (_, _) =>
                       const Divider(height: 1, indent: 20, endIndent: 20),
                   itemBuilder: (_, i) {
-                    final station = _stations[i];
+                    final station = stations[i];
                     return _StationRow(
                       station: station,
                       mode: widget.mode,
@@ -157,17 +180,17 @@ class _DepartureBanner extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text('Departure station',
-                  style: AppTextStyle.bodySmall.copyWith(color: AppColors.primaryBlue)),
+                  style: AppTextStyle.bodySmall.copyWith(color: AppColors.ink)),
               const SizedBox(height: 2),
               Text(station.name,
                   style: AppTextStyle.body.copyWith(
-                      color: AppColors.primaryBlue, fontWeight: FontWeight.w700)),
+                      color: AppColors.ink, fontWeight: FontWeight.w700)),
             ],
           ),
           GestureDetector(
             onTap: () => Navigator.of(context).pop(),
             child: Text('Change Station',
-                style: AppTextStyle.bodySmall.copyWith(color: AppColors.primaryGreen)),
+                style: AppTextStyle.bodySmall.copyWith(color: AppColors.signal)),
           ),
         ],
       ),
@@ -209,9 +232,9 @@ class _StationRow extends StatelessWidget {
                 margin: const EdgeInsets.only(right: 16),
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: isSelected ? AppColors.primaryGreen : Colors.transparent,
+                  color: isSelected ? AppColors.signal : Colors.transparent,
                   border: Border.all(
-                    color: isSelected ? AppColors.primaryGreen : AppColors.border,
+                    color: isSelected ? AppColors.signal : AppColors.border,
                     width: 2,
                   ),
                 ),

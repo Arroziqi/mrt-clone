@@ -110,7 +110,7 @@ class PendingTransactionCard extends StatelessWidget {
                             ),
                           ] else ...[
                             Text(
-                              'MRT Ticket',
+                              'Train ticket',
                               style: AppTextStyle.body.copyWith(fontWeight: FontWeight.w600),
                             ),
                           ],
@@ -125,7 +125,7 @@ class PendingTransactionCard extends StatelessWidget {
                           _formatRp(transaction.finalAmount),
                           style: AppTextStyle.body.copyWith(
                             fontWeight: FontWeight.w800,
-                            color: AppColors.primaryBlue,
+                            color: AppColors.ink,
                             fontSize: 15,
                           ),
                         ),
@@ -134,7 +134,7 @@ class PendingTransactionCard extends StatelessWidget {
                           Text(
                             'Save ${_formatRp(transaction.discountAmount)}',
                             style: AppTextStyle.bodySmall.copyWith(
-                              color: AppColors.primaryGreen,
+                              color: AppColors.success,
                               fontSize: 10,
                               fontWeight: FontWeight.w600,
                             ),
@@ -152,7 +152,7 @@ class PendingTransactionCard extends StatelessWidget {
                   child: ElevatedButton(
                     onPressed: onPayNow,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.primaryBlue,
+                      backgroundColor: AppColors.ink,
                       foregroundColor: Colors.white,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(10),

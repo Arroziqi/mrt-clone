@@ -22,7 +22,7 @@ class TicketEmptyPage extends StatelessWidget {
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                 decoration: BoxDecoration(
-                  color: Colors.blue[800],
+                  color: AppColors.inkSoft,
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Row(
@@ -67,7 +67,7 @@ class TicketEmptyPage extends StatelessWidget {
                       AppButton(
                         text: 'Buy Ticket',
                         onPressed: () {},
-                        variant: AppButtonVariant.primaryGreen,
+                        variant: AppButtonVariant.action,
                       ),
                     ],
                   ),

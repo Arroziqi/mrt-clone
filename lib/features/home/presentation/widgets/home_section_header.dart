@@ -39,7 +39,7 @@ class HomeSectionHeader extends StatelessWidget {
                   child: Text(
                     'View All',
                     style: AppTextStyle.bodySmall.copyWith(
-                      color: AppColors.primaryGreen,
+                      color: AppColors.signal,
                       fontWeight: FontWeight.w600,
                     ),
                   ),

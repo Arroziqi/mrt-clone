@@ -31,7 +31,7 @@ class ProfileUnauthenticatedPage extends StatelessWidget {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'To enjoy the full features of the MyMRTJ app, you need to log in first.',
+                    'To enjoy the full features of the app, you need to log in first.',
                     style: AppTextStyle.body,
                   ),
                   const SizedBox(height: 24),
@@ -41,7 +41,7 @@ class ProfileUnauthenticatedPage extends StatelessWidget {
                         child: AppButton(
                           text: 'Register',
                           onPressed: () => context.push('/register'),
-                          variant: AppButtonVariant.lightBlue,
+                          variant: AppButtonVariant.softPrimary,
                         ),
                       ),
                       const SizedBox(width: 16),
@@ -49,7 +49,7 @@ class ProfileUnauthenticatedPage extends StatelessWidget {
                         child: AppButton(
                           text: 'Log In',
                           onPressed: () => context.push('/login'),
-                          variant: AppButtonVariant.lightGreen,
+                          variant: AppButtonVariant.softAction,
                         ),
                       ),
                     ],

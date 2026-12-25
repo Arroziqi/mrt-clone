@@ -3,7 +3,7 @@ import '../../../../config/theme/app_colors.dart';
 import '../../../../config/theme/app_text_style.dart';
 
 /// A horizontally auto-scrolling banner shown at the top of the home feed,
-/// matching the "HEMAT MAKSIMAL" promo banner in the design.
+/// with the sample vouchers.
 class HomeTopBanner extends StatefulWidget {
   const HomeTopBanner({super.key});
 
@@ -17,17 +17,17 @@ class _HomeTopBannerState extends State<HomeTopBanner> {
 
   final List<_BannerData> _banners = const [
     _BannerData(
-      title: 'HEMAT\nMAKSIMAL',
-      subtitle: 'Beli Tiket MRT & Dapatkan Cashback',
-      badge: '144rb',
-      bgColor: Color(0xFF0D47A1),
+      title: 'HALF-PRICE\nTRIPS',
+      subtitle: 'Use voucher DISKON50, up to Rp 5.000 off',
+      badge: '50%',
+      bgColor: AppColors.inkSoft,
       accentColor: AppColors.accentYellow,
     ),
     _BannerData(
-      title: 'PROMO\nSPESIAL',
-      subtitle: 'Naik MRT Jakarta, Dapat Cashback',
-      badge: '50%',
-      bgColor: Color(0xFF1B5E20),
+      title: 'SAVE ON\nLONGER RIDES',
+      subtitle: 'Use voucher HEMAT3K from Rp 5.000',
+      badge: '3K',
+      bgColor: AppColors.signalDeep,
       accentColor: Colors.white,
     ),
   ];
@@ -61,7 +61,7 @@ class _HomeTopBannerState extends State<HomeTopBanner> {
             height: 6,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(3),
-              color: i == _currentPage ? AppColors.primaryBlue : AppColors.border,
+              color: i == _currentPage ? AppColors.ink : AppColors.border,
             ),
           )),
         ),

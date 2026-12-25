@@ -12,9 +12,9 @@ class AccountFormSection extends StatefulWidget {
 }
 
 class _AccountFormSectionState extends State<AccountFormSection> {
-  final _nameController = TextEditingController(text: 'Ahmad Arroziqi');
-  final _phoneController = TextEditingController(text: '85179876206');
-  final _emailController = TextEditingController(text: 'ahmadarroziqi@gmail.com');
+  final _nameController = TextEditingController();
+  final _phoneController = TextEditingController();
+  final _emailController = TextEditingController();
   String? _selectedAge;
 
   static const _ages = ['< 17', '17–25', '26–35', '36–45', '> 45'];
@@ -45,7 +45,7 @@ class _AccountFormSectionState extends State<AccountFormSection> {
           const SizedBox(height: 20),
           AppTextField(
             label: 'Email',
-            hint: 'ahmadarroziqi@gmail.com',
+            hint: 'name@example.com',
             controller: _emailController,
           ),
           const SizedBox(height: 20),

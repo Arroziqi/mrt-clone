@@ -19,13 +19,13 @@ class HomeHeader extends StatelessWidget {
         Container(
           width: double.infinity,
           decoration: const BoxDecoration(
-            color: AppColors.primaryBlue,
+            color: AppColors.ink,
             borderRadius: BorderRadius.only(
               bottomLeft: Radius.circular(28),
               bottomRight: Radius.circular(28),
             ),
           ),
-          padding: const EdgeInsets.fromLTRB(16, 52, 16, 20),
+          padding: EdgeInsets.fromLTRB(16, MediaQuery.paddingOf(context).top + 20, 16, 20),
           child: Column(
             children: [
               Row(
@@ -37,7 +37,7 @@ class HomeHeader extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        'Welcome MRT Friends',
+                        'Welcome aboard',
                         style: AppTextStyle.body.copyWith(
                           color: AppColors.surface,
                           fontWeight: FontWeight.w700,
@@ -55,6 +55,7 @@ class HomeHeader extends StatelessWidget {
                     ],
                   ),
                   GestureDetector(
+                    key: const Key('open-notifications'),
                     onTap: () => context.push('/notification'),
                     child: Container(
                       padding: const EdgeInsets.all(8),

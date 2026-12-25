@@ -43,7 +43,7 @@ class _LoginFormState extends State<LoginForm> {
         AppButton(
           text: 'Log In',
           onPressed: _onLogin,
-          variant: AppButtonVariant.primaryBlue,
+          variant: AppButtonVariant.primary,
         ),
         const SizedBox(height: 16),
         Center(
