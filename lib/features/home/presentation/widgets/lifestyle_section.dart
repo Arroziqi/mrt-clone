@@ -101,7 +101,7 @@ class _TicketPromoList extends StatelessWidget {
       ),
     ];
     return SizedBox(
-      height: 160,
+      height: 180,
       child: ListView.separated(
         padding: const EdgeInsets.symmetric(horizontal: 16),
         scrollDirection: Axis.horizontal,
@@ -146,7 +146,7 @@ class _LifestylePromoList extends StatelessWidget {
       ),
     ];
     return SizedBox(
-      height: 164,
+      height: 180,
       child: ListView.separated(
         padding: const EdgeInsets.symmetric(horizontal: 16),
         scrollDirection: Axis.horizontal,
