@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
+import '../../../../config/app_config.dart';
 import '../../../../config/theme/app_colors.dart';
 import '../../../../config/theme/app_text_style.dart';
 import '../../data/models/ticket_model.dart';
 
-/// Card displaying an active MRT ticket with QR placeholder and route info.
+/// Card displaying an active ticket with QR placeholder and route info.
 class ActiveTicketCard extends StatelessWidget {
   final TicketModel ticket;
 
@@ -18,7 +19,7 @@ class ActiveTicketCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: AppColors.primaryBlue.withValues(alpha: 0.10),
+            color: AppColors.ink.withValues(alpha: 0.10),
             blurRadius: 16,
             offset: const Offset(0, 4),
           ),
@@ -31,7 +32,7 @@ class ActiveTicketCard extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
             decoration: const BoxDecoration(
               gradient: LinearGradient(
-                colors: [AppColors.primaryBlue, Color(0xFF1565C0)],
+                colors: [AppColors.ink, AppColors.inkSoft],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
@@ -52,7 +53,7 @@ class ActiveTicketCard extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                   decoration: BoxDecoration(
-                    color: AppColors.primaryGreen,
+                    color: AppColors.success,
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Text(
@@ -81,7 +82,7 @@ class ActiveTicketCard extends StatelessWidget {
                       _RouteRow(
                         label: 'FROM',
                         station: ticket.departureName,
-                        color: AppColors.primaryBlue,
+                        color: AppColors.ink,
                       ),
                       const SizedBox(height: 4),
                       Padding(
@@ -96,7 +97,7 @@ class ActiveTicketCard extends StatelessWidget {
                       _RouteRow(
                         label: 'TO',
                         station: ticket.destinationName,
-                        color: AppColors.primaryGreen,
+                        color: AppColors.success,
                       ),
                       const SizedBox(height: 12),
                       Row(
@@ -134,7 +135,7 @@ class ActiveTicketCard extends StatelessWidget {
                       width: 88,
                       height: 88,
                       decoration: BoxDecoration(
-                        color: const Color(0xFFF0F4F8),
+                        color: AppColors.inkTint,
                         borderRadius: BorderRadius.circular(8),
                         border: Border.all(color: AppColors.border),
                       ),
@@ -144,10 +145,10 @@ class ActiveTicketCard extends StatelessWidget {
                           const Icon(
                             Icons.qr_code_2_rounded,
                             size: 52,
-                            color: AppColors.primaryBlue,
+                            color: AppColors.ink,
                           ),
                           Text(
-                            'Scan to enter',
+                            AppConfig.demoMode ? 'Sample only' : 'Scan to enter',
                             style: AppTextStyle.bodySmall.copyWith(
                               fontSize: 9,
                               color: AppColors.textSecondary,
@@ -202,7 +203,7 @@ class ActiveTicketCard extends StatelessWidget {
                   _formatRp(ticket.totalPrice),
                   style: AppTextStyle.body.copyWith(
                     fontWeight: FontWeight.w700,
-                    color: AppColors.primaryBlue,
+                    color: AppColors.ink,
                   ),
                 ),
               ],
@@ -291,18 +292,18 @@ class _InfoChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
-        color: const Color(0xFFEAF2F9),
+        color: AppColors.inkTint,
         borderRadius: BorderRadius.circular(20),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 12, color: AppColors.primaryBlue),
+          Icon(icon, size: 12, color: AppColors.ink),
           const SizedBox(width: 4),
           Text(
             label,
             style: AppTextStyle.bodySmall.copyWith(
-              color: AppColors.primaryBlue,
+              color: AppColors.ink,
               fontSize: 11,
               fontWeight: FontWeight.w600,
             ),

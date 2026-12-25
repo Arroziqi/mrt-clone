@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../../config/theme/app_colors.dart';
 import '../../../../config/theme/app_text_style.dart';
 
-/// A single menu icon item in the MyMRTJ Menu grid.
+/// A single menu icon item in the menu grid.
 class MenuGridItem extends StatelessWidget {
   final IconData icon;
   final String label;
@@ -13,7 +13,7 @@ class MenuGridItem extends StatelessWidget {
     super.key,
     required this.icon,
     required this.label,
-    this.iconBgColor = const Color(0xFFE8F0FB),
+    this.iconBgColor = AppColors.inkTint,
     this.isNew = false,
   });
 
@@ -32,7 +32,7 @@ class MenuGridItem extends StatelessWidget {
                 color: iconBgColor,
                 borderRadius: BorderRadius.circular(16),
               ),
-              child: Icon(icon, color: AppColors.primaryBlue, size: 30),
+              child: Icon(icon, color: AppColors.ink, size: 30),
             ),
             if (isNew)
               Positioned(

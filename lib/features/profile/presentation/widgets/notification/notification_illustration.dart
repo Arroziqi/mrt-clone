@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../../../config/theme/app_colors.dart';
 
 
-/// MRT mascot with notification bells illustration for the empty notification state.
+/// Mascot with notification bells illustration for the empty notification state.
 class NotificationIllustration extends StatelessWidget {
   const NotificationIllustration({super.key});
 
@@ -19,11 +19,11 @@ class NotificationIllustration extends StatelessWidget {
             width: 160,
             height: 160,
             decoration: const BoxDecoration(
-              color: Color(0xFFDEEAF7),
+              color: AppColors.inkTint,
               shape: BoxShape.circle,
             ),
           ),
-          // MRT mascot body
+          // Mascot body
           _MascotBody(),
           // Large bell top-left
           Positioned(
@@ -83,12 +83,12 @@ class _MascotBody extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 8),
-          // MRT stripes
+          // Stripes
           Container(
             width: 50,
             height: 12,
             decoration: BoxDecoration(
-              color: AppColors.primaryBlue,
+              color: AppColors.ink,
               borderRadius: BorderRadius.circular(4),
             ),
           ),
@@ -131,13 +131,13 @@ class _BellIcon extends StatelessWidget {
               width: 18,
               height: 18,
               decoration: const BoxDecoration(
-                color: Color(0xFFDEEAF7),
+                color: AppColors.inkTint,
                 shape: BoxShape.circle,
               ),
               alignment: Alignment.center,
               child: Text(
                 '0',
-                style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: AppColors.primaryBlue),
+                style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: AppColors.ink),
               ),
             ),
           ),

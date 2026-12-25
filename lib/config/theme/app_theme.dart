@@ -1,31 +1,31 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'app_colors.dart';
 import 'app_text_style.dart';
 
 class AppTheme {
-  static const primaryColor = AppColors.primaryBlue;
+  static const primaryColor = AppColors.ink;
 
   static ThemeData lightTheme = ThemeData(
     useMaterial3: true,
-    fontFamily: GoogleFonts.inter().fontFamily,
+    fontFamily: AppTextStyle.fontFamily,
     scaffoldBackgroundColor: AppColors.background,
     colorScheme: const ColorScheme.light(
-      primary: AppColors.primaryBlue,
+      primary: AppColors.ink,
       onPrimary: AppColors.surface,
-      secondary: AppColors.primaryGreen,
+      secondary: AppColors.signal,
       onSecondary: AppColors.surface,
       surface: AppColors.surface,
       error: Colors.red,
     ),
     appBarTheme: AppBarTheme(
       centerTitle: true,
-      backgroundColor: AppColors.primaryBlue,
+      backgroundColor: AppColors.ink,
       foregroundColor: AppColors.surface,
       elevation: 0,
       titleTextStyle: AppTextStyle.title.copyWith(color: AppColors.surface),
       iconTheme: const IconThemeData(color: AppColors.surface),
     ),
+    dividerTheme: const DividerThemeData(color: AppColors.border),
     cardTheme: CardThemeData(
       color: AppColors.surface,
       elevation: 0,
@@ -34,17 +34,17 @@ class AppTheme {
     ),
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
-        backgroundColor: AppColors.primaryBlue,
+        backgroundColor: AppColors.ink,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         textStyle: AppTextStyle.button,
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
-        foregroundColor: AppColors.primaryBlue,
+        foregroundColor: AppColors.ink,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        side: const BorderSide(color: AppColors.primaryBlue),
-        textStyle: AppTextStyle.button.copyWith(color: AppColors.primaryBlue),
+        side: const BorderSide(color: AppColors.ink),
+        textStyle: AppTextStyle.button.copyWith(color: AppColors.ink),
       ),
     ),
     inputDecorationTheme: InputDecorationTheme(
@@ -61,7 +61,7 @@ class AppTheme {
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: AppColors.primaryBlue),
+        borderSide: const BorderSide(color: AppColors.ink),
       ),
       hintStyle: AppTextStyle.body.copyWith(color: AppColors.textSecondary),
     ),

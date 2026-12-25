@@ -54,7 +54,7 @@ class ActivityTransactionTile extends StatelessWidget {
                       child: Text(
                         transaction.ticket != null
                             ? '${transaction.ticket!.departureName} → ${transaction.ticket!.destinationName}'
-                            : 'MRT Ticket',
+                            : 'Train ticket',
                         style: AppTextStyle.body.copyWith(
                           fontWeight: FontWeight.w600,
                           fontSize: 13,
@@ -68,7 +68,7 @@ class ActivityTransactionTile extends StatelessWidget {
                       _formatRp(transaction.finalAmount),
                       style: AppTextStyle.body.copyWith(
                         fontWeight: FontWeight.w700,
-                        color: AppColors.primaryBlue,
+                        color: AppColors.ink,
                         fontSize: 13,
                       ),
                     ),
@@ -125,7 +125,7 @@ class ActivityTransactionTile extends StatelessWidget {
   Color _statusColor(String status) {
     switch (status) {
       case 'PAID':
-        return AppColors.primaryGreen;
+        return AppColors.success;
       case 'PENDING':
         return const Color(0xFFE65100);
       case 'FAILED':

@@ -61,7 +61,7 @@ class ResidentialCard extends StatelessWidget {
                 Text(
                   provider,
                   style: AppTextStyle.bodySmall.copyWith(
-                    color: AppColors.primaryGreen,
+                    color: AppColors.signal,
                     fontSize: 10,
                   ),
                   maxLines: 1,

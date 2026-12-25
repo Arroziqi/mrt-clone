@@ -67,7 +67,7 @@ class _RegisterFormState extends State<RegisterForm> {
               onChanged: (value) {
                 setState(() => _agreedToTerms = value ?? false);
               },
-              activeColor: AppColors.primaryBlue,
+              activeColor: AppColors.ink,
             ),
             Expanded(
               child: Text.rich(
@@ -77,9 +77,9 @@ class _RegisterFormState extends State<RegisterForm> {
                   children: [
                     TextSpan(
                       text: 'Terms and Conditions',
-                      style: AppTextStyle.bodySmall.copyWith(color: AppColors.primaryBlue),
+                      style: AppTextStyle.bodySmall.copyWith(color: AppColors.ink),
                     ),
-                    const TextSpan(text: ' of MyMRTJ'),
+                    const TextSpan(text: ' of this app'),
                   ],
                 ),
               ),

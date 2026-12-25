@@ -50,13 +50,13 @@ class _PaymentProviderTileState extends State<PaymentProviderTile> {
         subtitle: Text(
           _connected ? 'Connected' : 'Not connected',
           style: AppTextStyle.bodySmall.copyWith(
-            color: _connected ? AppColors.primaryGreen : AppColors.textSecondary,
+            color: _connected ? AppColors.success : AppColors.textSecondary,
           ),
         ),
         trailing: Switch(
           value: _connected,
           onChanged: (val) => setState(() => _connected = val),
-          activeTrackColor: AppColors.primaryBlue,
+          activeTrackColor: AppColors.ink,
           activeThumbColor: Colors.white,
         ),
       ),

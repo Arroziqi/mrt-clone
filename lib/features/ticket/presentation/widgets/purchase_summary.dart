@@ -3,23 +3,20 @@ import '../../../../../config/theme/app_colors.dart';
 import '../../../../../config/theme/app_text_style.dart';
 import '../../../../../shared/models/mrt_station.dart';
 
-/// Purchase summary section — shows per-ticket price and total.
+/// Purchase summary section — shows how the total is made up.
 class PurchaseSummary extends StatelessWidget {
   final MrtStation? departure;
   final MrtStation? destination;
-  final int passengers;
+  final FareBreakdown fare;
+  final int discount;
 
   const PurchaseSummary({
     super.key,
     required this.departure,
     required this.destination,
-    required this.passengers,
+    required this.fare,
+    this.discount = 0,
   });
-
-  int get _unitPrice =>
-      (departure != null && destination != null) ? computePrice(departure!, destination!) : 3000;
-
-  int get _total => _unitPrice * passengers;
 
   @override
   Widget build(BuildContext context) {
@@ -30,20 +27,28 @@ class PurchaseSummary extends StatelessWidget {
             style: AppTextStyle.body.copyWith(fontWeight: FontWeight.w700, fontSize: 15)),
         const SizedBox(height: 14),
         _Row(
-          label: 'Ticket Price',
+          label: fare.isRoundTrip ? 'Ticket Price (round-trip)' : 'Ticket Price',
           sub: departure != null && destination != null
               ? '(${departure!.name} → ${destination!.name})'
               : null,
-          value: formatRp(_unitPrice),
+          value: formatRp(fare.unitPrice),
         ),
         const SizedBox(height: 8),
-        _Row(label: 'Total Tickets', value: '$passengers'),
+        _Row(label: 'Total Tickets', value: '${fare.passengers}'),
         const SizedBox(height: 8),
-        _Row(label: 'Ticket Subtotal', value: formatRp(_total)),
+        _Row(label: 'Ticket Subtotal', value: formatRp(fare.ticketSubtotal)),
+        if (fare.hasProtection) ...[
+          const SizedBox(height: 8),
+          _Row(label: 'Travel protection', value: formatRp(fare.protectionSubtotal)),
+        ],
+        if (discount > 0) ...[
+          const SizedBox(height: 8),
+          _Row(label: 'Voucher discount', value: '−${formatRp(discount)}'),
+        ],
         const Divider(height: 24),
         _Row(
-          label: 'Total Payment Estimation',
-          value: formatRp(_total),
+          label: 'Total Payment',
+          value: formatRp(fare.total - discount),
           highlight: true,
         ),
       ],
@@ -73,7 +78,7 @@ class _Row extends StatelessWidget {
                 label,
                 style: AppTextStyle.body.copyWith(
                   fontWeight: highlight ? FontWeight.w700 : FontWeight.w400,
-                  color: highlight ? AppColors.primaryGreen : AppColors.textPrimary,
+                  color: highlight ? AppColors.signal : AppColors.textPrimary,
                 ),
               ),
               if (sub != null) Text(sub!, style: AppTextStyle.bodySmall),
@@ -84,7 +89,7 @@ class _Row extends StatelessWidget {
           value,
           style: AppTextStyle.body.copyWith(
             fontWeight: highlight ? FontWeight.w700 : FontWeight.w400,
-            color: highlight ? AppColors.primaryGreen : AppColors.textPrimary,
+            color: highlight ? AppColors.signal : AppColors.textPrimary,
           ),
         ),
       ],

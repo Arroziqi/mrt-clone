@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../../../../config/theme/app_colors.dart';
 import '../../../../config/theme/app_text_style.dart';
 import 'menu_grid_item.dart';
 
@@ -8,16 +9,16 @@ class _MenuEntry {
   final String label;
   final bool isNew;
   final Color bgColor;
-  const _MenuEntry(this.icon, this.label, {this.isNew = false, this.bgColor = const Color(0xFFE8F0FB)});
+  const _MenuEntry(this.icon, this.label, {this.isNew = false, this.bgColor = AppColors.inkTint});
 }
 
 const List<_MenuEntry> _kMenuItems = [
-  _MenuEntry(Icons.directions_bike, 'allride\nCharm', isNew: true, bgColor: Color(0xFFFFECE0)),
-  _MenuEntry(Icons.motorcycle, 'Maxride', isNew: true, bgColor: Color(0xFFE8F0FB)),
-  _MenuEntry(Icons.confirmation_number_outlined, 'Ticket', bgColor: Color(0xFFE8F0FB)),
-  _MenuEntry(Icons.schedule, 'Schedule', bgColor: Color(0xFFE8F0FB)),
-  _MenuEntry(Icons.train, 'Station', bgColor: Color(0xFFE8F0FB)),
-  _MenuEntry(Icons.store, 'Tenant', bgColor: Color(0xFFE8F0FB)),
+  _MenuEntry(Icons.directions_bike, 'Bike Share', isNew: true, bgColor: Color(0xFFFFECE0)),
+  _MenuEntry(Icons.motorcycle, 'Feeder', isNew: true, bgColor: AppColors.inkTint),
+  _MenuEntry(Icons.confirmation_number_outlined, 'Ticket', bgColor: AppColors.inkTint),
+  _MenuEntry(Icons.schedule, 'Schedule', bgColor: AppColors.inkTint),
+  _MenuEntry(Icons.train, 'Station', bgColor: AppColors.inkTint),
+  _MenuEntry(Icons.store, 'Tenant', bgColor: AppColors.inkTint),
   _MenuEntry(Icons.stars, 'Points', bgColor: Color(0xFFFFF9C4)),
   _MenuEntry(Icons.more_horiz, 'Other', bgColor: Color(0xFFF5F5F5)),
 ];
@@ -25,9 +26,10 @@ const List<_MenuEntry> _kMenuItems = [
 const Map<int, String> _kRoutes = {
   2: '/buy-ticket',  // Ticket
   3: '/schedule',   // Schedule
+  4: '/schedule',   // Station
 };
 
-/// The MyMRTJ Menu grid showing 8 icons in two rows.
+/// The menu grid showing 8 icons in two rows.
 class MainMenuGrid extends StatelessWidget {
   const MainMenuGrid({super.key});
 
@@ -39,7 +41,7 @@ class MainMenuGrid extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'MyMRTJ Menu',
+            'Menu',
             style: AppTextStyle.body.copyWith(fontWeight: FontWeight.w700, fontSize: 15),
           ),
           const SizedBox(height: 4),
@@ -53,9 +55,9 @@ class MainMenuGrid extends StatelessWidget {
             physics: const NeverScrollableScrollPhysics(),
             gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 4,
-              mainAxisSpacing: 16,
+              mainAxisSpacing: 8,
               crossAxisSpacing: 8,
-              childAspectRatio: 0.72,
+              childAspectRatio: 0.85,
             ),
             itemCount: _kMenuItems.length,
             itemBuilder: (_, i) {
@@ -63,7 +65,13 @@ class MainMenuGrid extends StatelessWidget {
               return GestureDetector(
                 onTap: () {
                   final route = _kRoutes[i];
-                  if (route != null) context.push(route);
+                  if (route != null) {
+                    context.push(route);
+                  } else {
+                    ScaffoldMessenger.of(context)
+                      ..hideCurrentSnackBar()
+                      ..showSnackBar(const SnackBar(content: Text('This menu is only a placeholder.')));
+                  }
                 },
                 child: MenuGridItem(
                   icon: e.icon,

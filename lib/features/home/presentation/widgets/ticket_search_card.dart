@@ -83,11 +83,13 @@ class _TicketSearchCardState extends State<TicketSearchCard> {
                 size: 14,
               ),
               const SizedBox(width: 4),
-              Text(
-                'You are 1 km from ASEAN station',
-                style: AppTextStyle.bodySmall.copyWith(
-                  color: AppColors.surface.withValues(alpha: 0.85),
-                  fontSize: 11,
+              Flexible(
+                child: Text(
+                  'Sample location: near ${kDefaultStation.name}',
+                  style: AppTextStyle.bodySmall.copyWith(
+                    color: AppColors.surface.withValues(alpha: 0.85),
+                    fontSize: 11,
+                  ),
                 ),
               ),
             ],
@@ -97,10 +99,7 @@ class _TicketSearchCardState extends State<TicketSearchCard> {
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
             color: AppColors.surface,
-            borderRadius: BorderRadius.only(
-              bottomLeft: Radius.circular(16),
-              bottomRight: Radius.circular(16),
-            ),
+            borderRadius: BorderRadius.circular(16),
             boxShadow: [
               BoxShadow(
                 color: Colors.black.withValues(alpha: 0.08),
@@ -120,7 +119,7 @@ class _TicketSearchCardState extends State<TicketSearchCard> {
                         width: 10,
                         height: 10,
                         decoration: const BoxDecoration(
-                          color: AppColors.primaryGreen,
+                          color: AppColors.success,
                           shape: BoxShape.circle,
                         ),
                       ),
@@ -167,8 +166,9 @@ class _TicketSearchCardState extends State<TicketSearchCard> {
                       ),
                       child: const Icon(
                         Icons.swap_vert,
-                        color: AppColors.primaryBlue,
+                        color: AppColors.ink,
                         size: 20,
+                        semanticLabel: 'Swap stations',
                       ),
                     ),
                   ),
@@ -186,7 +186,7 @@ class _TicketSearchCardState extends State<TicketSearchCard> {
                     },
                   );
                 },
-                variant: AppButtonVariant.primaryGreen,
+                variant: AppButtonVariant.action,
               ),
             ],
           ),

@@ -29,10 +29,10 @@ class PassengerSelector extends StatelessWidget {
                   margin: EdgeInsets.only(right: i < 4 ? 8 : 0),
                   padding: const EdgeInsets.symmetric(vertical: 12),
                   decoration: BoxDecoration(
-                    color: selected ? AppColors.primaryGreen : AppColors.surface,
+                    color: selected ? AppColors.signal : AppColors.surface,
                     borderRadius: BorderRadius.circular(10),
                     border: Border.all(
-                      color: selected ? AppColors.primaryGreen : AppColors.border,
+                      color: selected ? AppColors.signal : AppColors.border,
                     ),
                   ),
                   alignment: Alignment.center,

@@ -6,10 +6,14 @@ import '../../../../config/theme/app_text_style.dart';
 import '../../../../shared/widget/app_button.dart';
 import '../../../../shared/widget/illustrations/ticket_illustration.dart';
 import '../../../../shared/widget/illustrations/city_train_illustration.dart';
+import '../../../../shared/models/mrt_station.dart';
+import '../../data/models/transaction_model.dart';
+import '../bloc/payment/payment_cubit.dart';
 import '../bloc/ticket/ticket_cubit.dart';
 import '../bloc/ticket/ticket_state.dart';
 import '../widgets/active_ticket_card.dart';
 import '../widgets/pending_transaction_card.dart';
+import 'checkout_webview_page.dart';
 
 /// Ticket page — shows active tickets + pending transactions.
 /// Falls back to the animated empty state when both lists are empty.
@@ -25,6 +29,33 @@ class _TicketPageState extends State<TicketPage> {
   void initState() {
     super.initState();
     context.read<TicketCubit>().loadTickets();
+  }
+
+  Future<void> _resumePayment(TransactionModel tx) async {
+    final departure = stationById(tx.ticket?.departureStation ?? '');
+    final destination = stationById(tx.ticket?.destinationStation ?? '');
+    final invoiceUrl = tx.invoiceUrl;
+    if (departure == null || destination == null || invoiceUrl == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('This order can no longer be paid here. Please buy a new ticket.')),
+      );
+      return;
+    }
+    final tickets = context.read<TicketCubit>();
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => CheckoutWebviewPage(
+          invoiceUrl: invoiceUrl,
+          orderId: tx.orderId,
+          paymentRepository: context.read<PaymentCubit>().repository,
+          departure: departure,
+          destination: destination,
+          passengers: tx.ticket!.passengers,
+          amount: tx.finalAmount,
+        ),
+      ),
+    );
+    if (mounted) await tickets.refresh();
   }
 
   @override
@@ -43,7 +74,7 @@ class _TicketPageState extends State<TicketPage> {
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   decoration: BoxDecoration(
-                    color: Colors.blue[800],
+                    color: AppColors.inkSoft,
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Row(
@@ -94,12 +125,7 @@ class _TicketPageState extends State<TicketPage> {
                     ...state.pendingTransactions.map(
                       (tx) => PendingTransactionCard(
                         transaction: tx,
-                        onPayNow: () {
-                          // Navigate to checkout / payment
-                          if (tx.ticket != null) {
-                            context.push('/checkout', extra: tx.orderId);
-                          }
-                        },
+                        onPayNow: () => _resumePayment(tx),
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -123,7 +149,7 @@ class _TicketPageState extends State<TicketPage> {
                     child: AppButton(
                       text: 'Buy Another Ticket',
                       onPressed: () => context.push('/buy-ticket'),
-                      variant: AppButtonVariant.lightBlue,
+                      variant: AppButtonVariant.softPrimary,
                     ),
                   ),
                   const SizedBox(height: 16),
@@ -169,7 +195,7 @@ class _EmptyState extends StatelessWidget {
                     AppButton(
                       text: 'Buy Ticket',
                       onPressed: () => context.push('/buy-ticket'),
-                      variant: AppButtonVariant.primaryGreen,
+                      variant: AppButtonVariant.action,
                     ),
                   ],
                 ),
@@ -208,7 +234,7 @@ class _ErrorView extends StatelessWidget {
             AppButton(
               text: 'Try Again',
               onPressed: onRetry,
-              variant: AppButtonVariant.primaryBlue,
+              variant: AppButtonVariant.primary,
             ),
           ],
         ),

@@ -28,7 +28,7 @@ class NotificationItem extends StatelessWidget {
       case NotificationCategory.promo:
         return const Color(0xFFFFF3E0);
       case NotificationCategory.info:
-        return const Color(0xFFE3F2FD);
+        return AppColors.inkTint;
       case NotificationCategory.all:
         return AppColors.background;
     }
@@ -39,7 +39,7 @@ class NotificationItem extends StatelessWidget {
       case NotificationCategory.promo:
         return const Color(0xFFF57C00);
       case NotificationCategory.info:
-        return AppColors.primaryBlue;
+        return AppColors.ink;
       case NotificationCategory.all:
         return AppColors.textSecondary;
     }
@@ -71,7 +71,7 @@ class NotificationItem extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         child: Container(
-          color: notification.isRead ? AppColors.surface : AppColors.primaryBlue.withValues(alpha: 0.04),
+          color: notification.isRead ? AppColors.surface : AppColors.ink.withValues(alpha: 0.04),
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -133,7 +133,7 @@ class NotificationItem extends StatelessWidget {
                   height: 8,
                   margin: const EdgeInsets.only(top: 6),
                   decoration: const BoxDecoration(
-                    color: AppColors.primaryBlue,
+                    color: AppColors.ink,
                     shape: BoxShape.circle,
                   ),
                 ),

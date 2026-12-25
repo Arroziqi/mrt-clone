@@ -1,103 +1,102 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'config/app_config.dart';
 import 'config/routes/app_router.dart';
 import 'config/theme/app_theme.dart';
-import 'features/auth/presentation/bloc/auth_bloc.dart';
-import 'features/auth/presentation/bloc/auth_event.dart';
-import 'features/profile/bloc/language_cubit.dart';
-import 'features/profile/bloc/activity_cubit.dart';
 import 'core/network/api_client.dart';
 import 'core/network/token_storage.dart';
+import 'demo/demo_backend.dart';
+import 'demo/demo_frame.dart';
 import 'features/auth/data/repository/auth_repository_impl.dart';
-import 'features/ticket/data/repositories/schedule_repository.dart';
-import 'features/ticket/presentation/bloc/schedule/schedule_bloc.dart';
+import 'features/auth/presentation/bloc/auth_bloc.dart';
+import 'features/auth/presentation/bloc/auth_event.dart';
+import 'features/profile/bloc/activity_cubit.dart';
+import 'features/profile/bloc/language_cubit.dart';
 import 'features/ticket/data/repositories/payment_repository.dart';
-import 'features/ticket/presentation/bloc/payment/payment_cubit.dart';
+import 'features/ticket/data/repositories/schedule_repository.dart';
 import 'features/ticket/data/repositories/ticket_repository.dart';
 import 'features/ticket/data/repositories/transaction_repository.dart';
+import 'features/ticket/data/repositories/voucher_repository.dart';
+import 'features/ticket/presentation/bloc/payment/payment_cubit.dart';
+import 'features/ticket/presentation/bloc/schedule/schedule_bloc.dart';
 import 'features/ticket/presentation/bloc/ticket/ticket_cubit.dart';
+import 'features/ticket/presentation/bloc/voucher/voucher_cubit.dart';
 
 void main() {
-  final tokenStorage = TokenStorage();
-  final apiClient = ApiClient(tokenStorage: tokenStorage);
-  final authRepository = AuthRepositoryImpl(
-    apiClient: apiClient,
-    tokenStorage: tokenStorage,
-  );
-  final scheduleRepository = ScheduleRepository(
-    apiClient: apiClient,
-  );
-  final paymentRepository = PaymentRepository(
-    apiClient: apiClient,
-  );
-  final ticketRepository = TicketRepository(apiClient: apiClient);
-  final transactionRepository = TransactionRepository(apiClient: apiClient);
-
-  runApp(MyApp(
-    authRepository: authRepository,
-    tokenStorage: tokenStorage,
-    scheduleRepository: scheduleRepository,
-    paymentRepository: paymentRepository,
-    ticketRepository: ticketRepository,
-    transactionRepository: transactionRepository,
-  ));
+  WidgetsFlutterBinding.ensureInitialized();
+  if (AppConfig.demoMode) {
+    // The web demo paints to a canvas; this exposes it to assistive technology.
+    if (kIsWeb) SemanticsBinding.instance.ensureSemantics();
+    runApp(MyApp.demo(DemoBackend()));
+  } else {
+    runApp(MyApp(tokenStorage: TokenStorage()));
+  }
 }
 
 class MyApp extends StatelessWidget {
-  final AuthRepositoryImpl authRepository;
   final TokenStorage tokenStorage;
-  final ScheduleRepository scheduleRepository;
-  final PaymentRepository paymentRepository;
-  final TicketRepository ticketRepository;
-  final TransactionRepository transactionRepository;
+  final ApiClient apiClient;
 
-  const MyApp({
-    super.key,
-    required this.authRepository,
-    required this.tokenStorage,
-    required this.scheduleRepository,
-    required this.paymentRepository,
-    required this.ticketRepository,
-    required this.transactionRepository,
-  });
+  /// Set in the demo only. Everything above the HTTP client is shared.
+  final DemoBackend? demoBackend;
+
+  MyApp({super.key, required this.tokenStorage, ApiClient? apiClient, this.demoBackend})
+      : apiClient = apiClient ?? ApiClient(tokenStorage: tokenStorage);
+
+  /// The app on sample data, already signed in to the sample account.
+  factory MyApp.demo(DemoBackend backend) {
+    final tokenStorage = InMemoryTokenStorage(DemoBackend.sessionToken);
+    return MyApp(
+      tokenStorage: tokenStorage,
+      apiClient: ApiClient(tokenStorage: tokenStorage, httpClientAdapter: backend),
+      demoBackend: backend,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-    return MultiBlocProvider(
+    final demoBackend = this.demoBackend;
+    final app = MultiBlocProvider(
       providers: [
         BlocProvider<AuthBloc>(
-          create: (context) => AuthBloc(
-            authRepository: authRepository,
+          create: (_) => AuthBloc(
+            authRepository: AuthRepositoryImpl(apiClient: apiClient, tokenStorage: tokenStorage),
             tokenStorage: tokenStorage,
           )..add(AppStarted()),
         ),
-        BlocProvider<LanguageCubit>(
-          create: (_) => LanguageCubit(),
-        ),
+        BlocProvider<LanguageCubit>(create: (_) => LanguageCubit()),
         BlocProvider<ScheduleBloc>(
-          create: (_) => ScheduleBloc(repository: scheduleRepository),
+          create: (_) => ScheduleBloc(repository: ScheduleRepository(apiClient: apiClient)),
         ),
         BlocProvider<PaymentCubit>(
-          create: (_) => PaymentCubit(repository: paymentRepository),
+          create: (_) => PaymentCubit(repository: PaymentRepository(apiClient: apiClient)),
+        ),
+        BlocProvider<VoucherCubit>(
+          create: (_) => VoucherCubit(repository: VoucherRepository(apiClient: apiClient)),
         ),
         BlocProvider<TicketCubit>(
           create: (_) => TicketCubit(
-            ticketRepository: ticketRepository,
-            transactionRepository: transactionRepository,
+            ticketRepository: TicketRepository(apiClient: apiClient),
+            transactionRepository: TransactionRepository(apiClient: apiClient),
           ),
         ),
         BlocProvider<ActivityCubit>(
           create: (_) => ActivityCubit(
-            transactionRepository: transactionRepository,
+            transactionRepository: TransactionRepository(apiClient: apiClient),
           ),
         ),
       ],
       child: MaterialApp.router(
+        title: AppConfig.appName,
         debugShowCheckedModeBanner: false,
         theme: AppTheme.lightTheme,
         routerConfig: AppRouter.router,
+        builder: demoBackend == null ? null : (_, child) => DemoFrame(child: child!),
       ),
     );
+    if (demoBackend == null) return app;
+    return RepositoryProvider<DemoBackend>.value(value: demoBackend, child: app);
   }
 }
-

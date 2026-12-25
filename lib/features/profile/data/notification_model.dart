@@ -32,36 +32,36 @@ class NotificationModel extends Equatable {
   List<Object> get props => [id, title, body, createdAt, category, isRead];
 }
 
-/// Seed data for the notification list.
+/// Sample data for the notification list; the backend does not send these yet.
 final List<NotificationModel> kSeedNotifications = [
   NotificationModel(
     id: '1',
-    title: '🎉 Weekend Promo — 30% Off!',
-    body: 'Enjoy 30% discount on all MRT Jakarta trips this weekend. Use code WEEKEND30 at checkout.',
+    title: 'Half-price trips',
+    body: 'Use voucher DISKON50 at checkout for 50% off, up to Rp 5.000.',
     createdAt: DateTime.now().subtract(const Duration(hours: 2)),
     category: NotificationCategory.promo,
     isRead: false,
   ),
   NotificationModel(
     id: '2',
-    title: 'Service Update – Bundaran HI Station',
-    body: 'Temporary platform adjustment at Bundaran HI. Please allow extra travel time on Saturday, 24 May.',
+    title: 'Platform change at Pasar Lentera',
+    body: 'Trains use platform 2 this Saturday. Please allow extra travel time.',
     createdAt: DateTime.now().subtract(const Duration(hours: 5)),
     category: NotificationCategory.info,
     isRead: false,
   ),
   NotificationModel(
     id: '3',
-    title: 'New Route Available',
-    body: 'The new Lebak Bulus ↔ Fatmawati extension is now open. Check the schedule for details.',
+    title: 'New timetable',
+    body: 'Trains now run every 5 minutes at rush hour. Check the schedule for details.',
     createdAt: DateTime.now().subtract(const Duration(days: 1)),
     category: NotificationCategory.info,
     isRead: true,
   ),
   NotificationModel(
     id: '4',
-    title: '🎁 Referral Bonus Credited',
-    body: 'Your referral bonus of Rp 10,000 has been credited to your MRT wallet. Thank you for sharing!',
+    title: 'Save on longer rides',
+    body: 'Voucher HEMAT3K takes Rp 3.000 off orders from Rp 5.000.',
     createdAt: DateTime.now().subtract(const Duration(days: 2)),
     category: NotificationCategory.promo,
     isRead: true,
@@ -69,15 +69,15 @@ final List<NotificationModel> kSeedNotifications = [
   NotificationModel(
     id: '5',
     title: 'Scheduled Maintenance Notice',
-    body: 'MRT Jakarta will undergo routine maintenance from 00:00–04:00 on Sunday, 25 May. Plan accordingly.',
+    body: 'Routine maintenance runs from 00:00 to 04:00 this Sunday.',
     createdAt: DateTime.now().subtract(const Duration(days: 3)),
     category: NotificationCategory.info,
     isRead: true,
   ),
   NotificationModel(
     id: '6',
-    title: '🌟 Flash Sale – Today Only',
-    body: 'Get unlimited rides for just Rp 25,000 today only. Offer valid until midnight.',
+    title: 'Weekend feeder bus',
+    body: 'Free feeder buses run from Kota Tengah all weekend.',
     createdAt: DateTime.now().subtract(const Duration(days: 4)),
     category: NotificationCategory.promo,
     isRead: true,

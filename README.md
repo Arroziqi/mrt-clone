@@ -1,88 +1,74 @@
-# MRT Clone Flutter App
+# Lajur: a train ticketing app in Flutter and BLoC
 
-Mobile frontend for the MRT Jakarta clone project. This app connects to the MRT backend API to provide ticket booking, schedule lookup, payment, and profile management features.
+[![CI](https://github.com/Arroziqi/mrt-clone/actions/workflows/ci.yml/badge.svg)](https://github.com/Arroziqi/mrt-clone/actions/workflows/ci.yml)
 
-## Overview
+**[Live demo and overview](https://arroziqi.github.io/mrt-clone/)** · [Demo in full screen](https://arroziqi.github.io/mrt-clone/demo/) · [Backend repository](https://github.com/Arroziqi/mrt-clone-mern)
 
-This Flutter application is built using:
-- Flutter
-- Dart
-- `flutter_bloc` for state management
-- `go_router` for navigation
-- `dio` for HTTP communication
-- `flutter_secure_storage` for local token storage
+Search stations, check departures, buy a ticket with a voucher, pay, and see your history.
 
-The app uses a clean architecture style with separate layers for:
-- network and API client configuration
-- repositories
-- BLoC state management
-- feature-specific presentation and pages
+> **Unofficial learning project.** Not affiliated with, endorsed by or connected to MRT Jakarta or any train operator. "Lajur" is a made-up name. Tickets are not valid for travel. Never enter a real PIN or card number.
 
-## Key Features
+## Run it
 
-- User authentication and PIN-based login
-- MRT schedule browsing by station and day type
-- Ticket purchase flow with voucher support
-- Payment integration using Xendit invoices
-- Activity history and transaction details
-- Profile and settings pages
-- Help, FAQ, privacy policy, and terms screens
-
-## Getting Started
-
-### Prerequisites
-
-- Flutter SDK installed
-- An Android/iOS emulator or physical device
-- A running backend instance (see Backend Repository below)
-
-## Backend Repository
-
-The backend for this project is a MERN stack application available at:
-
-**https://github.com/Arroziqi/mrt-clone-mern.git**
-
-Follow the backend repository's README for setup and running instructions.
-
-### Install dependencies
+You need Flutter 3.44.0, the version CI uses.
 
 ```bash
-cd mrt_clone
 flutter pub get
 ```
 
-### Run the app
+**Demo mode** needs no backend, account or payment:
 
 ```bash
-flutter run
+flutter run -d chrome --dart-define=DEMO_MODE=true
 ```
 
-### Backend URL
+**Normal mode** talks to the [Express backend](https://github.com/Arroziqi/mrt-clone-mern). Start it first by following its README, then:
 
-The app currently uses the default backend base URL from `lib/core/network/api_config.dart`:
-
-```dart
-static const String baseUrl = 'http://10.0.2.2:5000/api/v1';
+```bash
+flutter run --dart-define=API_BASE_URL=http://10.0.2.2:5000/api/v1
 ```
 
-For Android emulator usage, `10.0.2.2` maps to `localhost` on the host machine. If you run the app on a real device or another emulator, update this URL accordingly.
+| Define | Default | Meaning |
+| --- | --- | --- |
+| `DEMO_MODE` | `false` | Use the in-memory API instead of the network |
+| `API_BASE_URL` | `http://10.0.2.2:5000/api/v1` | Backend address. `10.0.2.2` is the host machine as seen from an Android emulator |
 
-## Project Structure
+## How it is built
 
-- `lib/main.dart`: app entrypoint and global BLoC providers
-- `lib/config/routes/app_router.dart`: navigation routes
-- `lib/core/network`: API client and token storage
-- `lib/features`: feature modules for auth, ticketing, profile, and more
-- `lib/shared`: shared models, widgets, and helpers
+```
+Widgets → BLoC / Cubit → Repositories → ApiClient (Dio) ─┬─ normal: Express API, MongoDB, Xendit
+                                                         └─ demo:   DemoBackend, in memory
+```
 
-## Notes
+`DemoBackend` replaces Dio's HTTP adapter, so the demo runs the same widgets, BLoCs, repositories and JSON parsing as the normal build. It copies the backend's routes, fares, voucher rules and errors.
 
-- The app automatically attaches an authorization header when a JWT token is stored.
-- The payment flow uses a backend payment endpoint to generate Xendit invoice URLs.
-- If you modify the backend URL or API contract, ensure the app repositories and BLoCs remain aligned.
+What the demo simulates:
 
-## Developer Tips
+- **Server:** data lives in memory and resets when the page reloads.
+- **Sign-in:** one sample account. The phone number and PIN screens are not reachable.
+- **Payment:** two buttons, one to pay and one to let the invoice expire. The app then finds the result by polling, as it does with Xendit.
+- **Content:** the line, stations, timetable and promos are fictional.
 
-- Use `flutter clean` if build issues occur after dependency or asset changes.
-- Keep the backend running before testing ticket purchase and payment flows.
-- Use the existing backend seed script to load sample stations, schedules, and vouchers.
+| Folder | Content |
+| --- | --- |
+| `lib/core` | API client and token storage |
+| `lib/features` | Auth, home, ticket, subscription and profile |
+| `lib/demo` | Demo backend, vouchers, timetable and demo-only screens |
+| `site` | Landing page, plain HTML and CSS |
+| `test` | BLoC, API contract, demo and full-app tests |
+
+## Tests
+
+```bash
+flutter test
+flutter test --dart-define=DEMO_MODE=true
+```
+
+The full-app tests differ by mode, so CI runs both. Every pull request also runs the analyzer, an Android debug build and the web build. A push to `main` publishes the site to GitHub Pages.
+
+## Known limits
+
+- Resuming an unpaid order in normal mode needs the invoice URL, which the backend does not return yet. The app shows a message instead.
+- Several menu items are placeholders, and choosing a language does not translate the app.
+
+The bundled Inter and Overpass fonts use the SIL Open Font License.

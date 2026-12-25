@@ -61,7 +61,7 @@ class _TicketIllustrationState extends State<TicketIllustration>
               width: 160,
               height: 160,
               decoration: const BoxDecoration(
-                color: Color(0xFFDEEAF7),
+                color: AppColors.inkTint,
                 shape: BoxShape.circle,
               ),
             ),
@@ -108,7 +108,7 @@ class _TicketCard extends StatelessWidget {
         border: Border.all(color: AppColors.border, width: 1.5),
         boxShadow: [
           BoxShadow(
-            color: AppColors.primaryBlue.withValues(alpha: 0.13),
+            color: AppColors.ink.withValues(alpha: 0.13),
             blurRadius: 18,
             offset: const Offset(0, 6),
           ),
@@ -123,7 +123,7 @@ class _TicketCard extends StatelessWidget {
             height: 8,
             decoration: BoxDecoration(
               gradient: const LinearGradient(
-                colors: [AppColors.primaryBlue, AppColors.primaryGreen],
+                colors: [AppColors.ink, AppColors.signal],
               ),
               borderRadius: BorderRadius.circular(4),
             ),
@@ -151,8 +151,8 @@ class _TicketCard extends StatelessWidget {
                 return Container(
                   decoration: BoxDecoration(
                     color: filled
-                        ? AppColors.primaryBlue
-                        : const Color(0xFFF0F4F8),
+                        ? AppColors.ink
+                        : AppColors.inkTint,
                     borderRadius: BorderRadius.circular(1),
                   ),
                 );
@@ -175,7 +175,7 @@ class _TicketCard extends StatelessWidget {
             width: 56,
             height: 4,
             decoration: BoxDecoration(
-              color: AppColors.primaryBlue.withValues(alpha: 0.25),
+              color: AppColors.ink.withValues(alpha: 0.25),
               borderRadius: BorderRadius.circular(2),
             ),
           ),
@@ -184,7 +184,7 @@ class _TicketCard extends StatelessWidget {
             width: 38,
             height: 4,
             decoration: BoxDecoration(
-              color: AppColors.primaryGreen.withValues(alpha: 0.25),
+              color: AppColors.signal.withValues(alpha: 0.25),
               borderRadius: BorderRadius.circular(2),
             ),
           ),
@@ -211,11 +211,11 @@ class _TrainBadge extends StatelessWidget {
       width: 32,
       height: 32,
       decoration: BoxDecoration(
-        color: AppColors.primaryBlue,
+        color: AppColors.ink,
         borderRadius: BorderRadius.circular(8),
         boxShadow: [
           BoxShadow(
-            color: AppColors.primaryBlue.withValues(alpha: 0.3),
+            color: AppColors.ink.withValues(alpha: 0.3),
             blurRadius: 6,
             offset: const Offset(0, 2),
           ),

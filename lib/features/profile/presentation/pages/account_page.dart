@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../../config/app_config.dart';
 import '../../../../config/theme/app_colors.dart';
 import '../../../../config/theme/app_text_style.dart';
 import '../../../../shared/widget/app_button.dart';
@@ -91,37 +92,43 @@ class _AccountPageState extends State<AccountPage> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      AppTextField(label: 'Full Name', controller: _nameController),
+                      AppTextField(label: 'Full Name', controller: _nameController, readOnly: AppConfig.demoMode),
                       const SizedBox(height: 20),
                       AppTextField(
                         label: 'Phone Number',
                         prefixText: '+62',
                         controller: _phoneController,
+                        readOnly: AppConfig.demoMode,
                         keyboardType: TextInputType.phone,
                       ),
                       const SizedBox(height: 20),
                       AppTextField(
                         label: 'Email',
                         controller: _emailController,
+                        readOnly: AppConfig.demoMode,
                       ),
-                      const SizedBox(height: 20),
-                      _buildAgeDropdown(),
+                      if (!AppConfig.demoMode) ...[
+                        const SizedBox(height: 20),
+                        _buildAgeDropdown(),
+                      ],
                     ],
                   ),
                 ),
                 const SizedBox(height: 28),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 24.0),
-                  child: AppButton(
-                    text: 'Save',
-                    onPressed: () => _onSave(user),
-                    variant: AppButtonVariant.primaryBlue,
+                if (!AppConfig.demoMode) ...[
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 24.0),
+                    child: AppButton(
+                      text: 'Save',
+                      onPressed: () => _onSave(user),
+                      variant: AppButtonVariant.primary,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 16),
-                AccountDeleteButton(
-                  onTap: () => _showDeleteDialog(context),
-                ),
+                  const SizedBox(height: 16),
+                  AccountDeleteButton(
+                    onTap: () => _showDeleteDialog(context),
+                  ),
+                ],
                 const SizedBox(height: 40),
               ],
             ),

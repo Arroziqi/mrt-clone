@@ -16,3 +16,19 @@ class TokenStorage {
     await _storage.delete(key: _tokenKey);
   }
 }
+
+/// Keeps the token for the lifetime of the page only.
+class InMemoryTokenStorage extends TokenStorage {
+  InMemoryTokenStorage([this._token]);
+
+  String? _token;
+
+  @override
+  Future<void> saveToken(String token) async => _token = token;
+
+  @override
+  Future<String?> getToken() async => _token;
+
+  @override
+  Future<void> deleteToken() async => _token = null;
+}

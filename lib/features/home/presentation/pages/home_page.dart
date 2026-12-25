@@ -28,7 +28,7 @@ class HomePage extends StatelessWidget {
 
           const SliverToBoxAdapter(child: SizedBox(height: 24)),
 
-          // MyMRTJ Menu grid
+          // Menu grid
           SliverToBoxAdapter(child: MainMenuGrid()),
 
           const SliverToBoxAdapter(child: SizedBox(height: 24)),

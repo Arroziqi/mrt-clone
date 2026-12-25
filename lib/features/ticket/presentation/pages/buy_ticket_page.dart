@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../../config/routes/app_router.dart';
 import '../../../../config/theme/app_colors.dart';
 import '../../../../config/theme/app_text_style.dart';
 import '../../../../shared/models/mrt_station.dart';
@@ -11,6 +12,9 @@ import '../widgets/voucher_card.dart';
 import '../widgets/purchase_summary.dart';
 import '../bloc/payment/payment_cubit.dart';
 import '../bloc/payment/payment_state.dart';
+import '../bloc/voucher/voucher_cubit.dart';
+import '../bloc/voucher/voucher_state.dart';
+import '../../data/models/payment_models.dart';
 import 'checkout_webview_page.dart';
 
 class BuyTicketPage extends StatefulWidget {
@@ -40,6 +44,7 @@ class _BuyTicketPageState extends State<BuyTicketPage> {
     super.initState();
     _departure = widget.initialDeparture;
     _destination = widget.initialDestination;
+    context.read<VoucherCubit>().clear();
   }
 
   @override
@@ -59,7 +64,7 @@ class _BuyTicketPageState extends State<BuyTicketPage> {
       ),
     );
     if (result != null) {
-      setState(() {
+      _updateOrder(() {
         _departure = result;
         if (_destination == result) _destination = null;
       });
@@ -83,24 +88,66 @@ class _BuyTicketPageState extends State<BuyTicketPage> {
         currentSelection: _destination,
       ),
     );
-    if (result != null) setState(() => _destination = result);
+    if (result != null) _updateOrder(() => _destination = result);
   }
 
   void _swap() {
-    setState(() {
+    _updateOrder(() {
       final tmp = _departure;
       _departure = _destination;
       _destination = tmp;
     });
   }
 
-  int get _unitPrice =>
-      (_departure != null && _destination != null) ? computePrice(_departure!, _destination!) : 3000;
+  FareBreakdown get _fare => FareBreakdown(
+        oneWayPrice: (_departure != null && _destination != null)
+            ? computePrice(_departure!, _destination!)
+            : fareForHops(0),
+        passengers: _passengers,
+        isRoundTrip: _isRoundTrip,
+        hasProtection: _addOnEnabled,
+      );
+
+  PaymentRequest? get _order => (_departure == null || _destination == null)
+      ? null
+      : PaymentRequest(
+          departureId: _departure!.id,
+          destinationId: _destination!.id,
+          passengers: _passengers,
+          isRoundTrip: _isRoundTrip,
+          addOnProteksi: _addOnEnabled,
+        );
+
+  /// Applies a change to the order and prices the voucher again, because the
+  /// discount depends on the fare.
+  void _updateOrder(VoidCallback change) {
+    setState(change);
+    final vouchers = context.read<VoucherCubit>();
+    if (vouchers.state is VoucherNone) return;
+    _order == null ? vouchers.clear() : _applyVoucher();
+  }
+
+  void _applyVoucher() {
+    final code = _voucherController.text.trim();
+    final order = _order;
+    if (order == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Please select both stations first.')),
+      );
+    } else if (code.isEmpty) {
+      context.read<VoucherCubit>().clear();
+    } else {
+      context.read<VoucherCubit>().apply(code, order);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     final paymentState = context.watch<PaymentCubit>().state;
     final isLoading = paymentState is PaymentLoading;
+    final voucherState = context.watch<VoucherCubit>().state;
+    final discount = voucherState is VoucherApplied ? voucherState.quote.discountAmount : 0;
+    final fare = _fare;
 
     return BlocListener<PaymentCubit, PaymentState>(
       listener: (context, state) {
@@ -134,7 +181,7 @@ class _BuyTicketPageState extends State<BuyTicketPage> {
       child: Scaffold(
         backgroundColor: AppColors.background,
         appBar: AppBar(
-          backgroundColor: AppColors.primaryBlue,
+          backgroundColor: AppColors.ink,
           foregroundColor: Colors.white,
           elevation: 0,
           leading: IconButton(
@@ -158,7 +205,7 @@ class _BuyTicketPageState extends State<BuyTicketPage> {
                     departure: _departure,
                     destination: _destination,
                     isRoundTrip: _isRoundTrip,
-                    onToggleRoundTrip: () => setState(() => _isRoundTrip = !_isRoundTrip),
+                    onToggleRoundTrip: () => _updateOrder(() => _isRoundTrip = !_isRoundTrip),
                     onTapDeparture: _pickDeparture,
                     onTapDestination: _pickDestination,
                     onSwap: _swap,
@@ -167,33 +214,39 @@ class _BuyTicketPageState extends State<BuyTicketPage> {
                   // Passengers
                   PassengerSelector(
                     count: _passengers,
-                    onChanged: (n) => setState(() => _passengers = n),
+                    onChanged: (n) => _updateOrder(() => _passengers = n),
                   ),
                   const SizedBox(height: 20),
                   // Voucher
-                  VoucherCard(controller: _voucherController),
+                  VoucherCard(
+                    controller: _voucherController,
+                    state: voucherState,
+                    onApply: _applyVoucher,
+                    onEdited: () => context.read<VoucherCubit>().clear(),
+                  ),
                   const SizedBox(height: 20),
                   // Add-On
                   _AddOnSection(
                     enabled: _addOnEnabled,
-                    onToggle: (v) => setState(() => _addOnEnabled = v),
+                    onToggle: (v) => _updateOrder(() => _addOnEnabled = v),
                   ),
                   const SizedBox(height: 20),
                   // Purchase summary
                   PurchaseSummary(
                     departure: _departure,
                     destination: _destination,
-                    passengers: _passengers,
+                    fare: fare,
+                    discount: discount,
                   ),
                   const SizedBox(height: 20),
                   // Promo mini-banners
                   _PromoBanners(),
                   const SizedBox(height: 16),
                   TextButton(
-                    onPressed: () {},
+                    onPressed: () => AppRouter.showTerms(context),
                     child: const Center(
                       child: Text('Read Term and Conditions',
-                          style: TextStyle(color: AppColors.primaryBlue)),
+                          style: TextStyle(color: AppColors.ink)),
                     ),
                   ),
                   const SizedBox(height: 80), // space for FAB
@@ -205,7 +258,7 @@ class _BuyTicketPageState extends State<BuyTicketPage> {
                 color: Colors.black.withValues(alpha: 0.3),
                 child: const Center(
                   child: CircularProgressIndicator(
-                    color: AppColors.primaryBlue,
+                    color: AppColors.ink,
                   ),
                 ),
               ),
@@ -215,7 +268,7 @@ class _BuyTicketPageState extends State<BuyTicketPage> {
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: AppButton(
-              text: 'Pay ${formatRp(_unitPrice * _passengers)}',
+              text: 'Pay ${formatRp(fare.total - discount)}',
               onPressed: (_departure != null && _destination != null && !isLoading)
                   ? () {
                       context.read<PaymentCubit>().createPayment(
@@ -228,7 +281,7 @@ class _BuyTicketPageState extends State<BuyTicketPage> {
                           );
                     }
                   : null,
-              variant: AppButtonVariant.primaryGreen,
+              variant: AppButtonVariant.action,
             ),
           ),
         ),
@@ -270,37 +323,30 @@ class _AddOnSection extends StatelessWidget {
                   color: AppColors.background,
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: const Icon(Icons.shield_outlined, color: AppColors.primaryBlue, size: 28),
+                child: const Icon(Icons.shield_outlined, color: AppColors.ink, size: 28),
               ),
               const SizedBox(width: 14),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('Proteksi Perjalanan',
+                    const Text('Travel protection',
                         style: TextStyle(fontWeight: FontWeight.w600)),
                     const SizedBox(height: 2),
                     Row(
                       children: [
-                        const Text('Rp 1.000  ',
-                            style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
-                        Text('Rp 10.000',
-                            style: TextStyle(
-                                color: Colors.red[300],
-                                fontSize: 12,
-                                decoration: TextDecoration.lineThrough)),
+                        Text('${formatRp(FareBreakdown.protectionPrice)} per passenger',
+                            style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
                       ],
                     ),
-                    const SizedBox(height: 2),
-                    const Text('Learn more',
-                        style: TextStyle(color: AppColors.primaryBlue, fontSize: 12)),
                   ],
                 ),
               ),
               Switch(
                 value: enabled,
                 onChanged: onToggle,
-                activeTrackColor: AppColors.primaryBlue,
+                key: const Key('protection-switch'),
+                activeTrackColor: AppColors.ink,
               ),
             ],
           ),
@@ -319,7 +365,7 @@ class _PromoBanners extends StatelessWidget {
           child: Container(
             height: 90,
             decoration: BoxDecoration(
-              color: const Color(0xFF1565C0),
+              color: AppColors.inkSoft,
               borderRadius: BorderRadius.circular(12),
             ),
             padding: const EdgeInsets.all(10),
@@ -327,7 +373,7 @@ class _PromoBanners extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
-                const Text('Cashback Points', style: TextStyle(color: Colors.white, fontSize: 10)),
+                const Text('Trips with DISKON50', style: TextStyle(color: Colors.white, fontSize: 10)),
                 const Text('50%',
                     style: TextStyle(color: AppColors.accentYellow, fontWeight: FontWeight.w900, fontSize: 26)),
               ],
@@ -347,8 +393,8 @@ class _PromoBanners extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
-                const Text('Cashback blu', style: TextStyle(color: Colors.white, fontSize: 10)),
-                const Text('100%',
+                const Text('Off with HEMAT3K', style: TextStyle(color: Colors.white, fontSize: 10)),
+                const Text('3K',
                     style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 26)),
               ],
             ),

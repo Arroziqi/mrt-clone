@@ -104,11 +104,11 @@ class _LanguageOption extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         decoration: BoxDecoration(
           color: isSelected
-              ? AppColors.primaryBlue.withValues(alpha: 0.07)
+              ? AppColors.ink.withValues(alpha: 0.07)
               : AppColors.background,
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
-            color: isSelected ? AppColors.primaryBlue : AppColors.border,
+            color: isSelected ? AppColors.ink : AppColors.border,
             width: isSelected ? 1.5 : 1,
           ),
         ),
@@ -127,7 +127,7 @@ class _LanguageOption extends StatelessWidget {
                     style: AppTextStyle.body.copyWith(
                       fontWeight: FontWeight.w600,
                       color: isSelected
-                          ? AppColors.primaryBlue
+                          ? AppColors.ink
                           : AppColors.textPrimary,
                     ),
                   ),
@@ -146,10 +146,10 @@ class _LanguageOption extends StatelessWidget {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: isSelected ? AppColors.primaryBlue : AppColors.border,
+                  color: isSelected ? AppColors.ink : AppColors.border,
                   width: 2,
                 ),
-                color: isSelected ? AppColors.primaryBlue : Colors.transparent,
+                color: isSelected ? AppColors.ink : Colors.transparent,
               ),
               child: isSelected
                   ? const Icon(Icons.check, color: Colors.white, size: 14)

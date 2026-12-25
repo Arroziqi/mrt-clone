@@ -28,7 +28,7 @@ class _ActivityDateRowState extends State<ActivityDateRow> {
       initialDateRange: _range,
       builder: (ctx, child) => Theme(
         data: Theme.of(ctx).copyWith(
-          colorScheme: const ColorScheme.light(primary: AppColors.primaryBlue),
+          colorScheme: const ColorScheme.light(primary: AppColors.ink),
         ),
         child: child!,
       ),
@@ -67,7 +67,7 @@ class _ActivityDateRowState extends State<ActivityDateRow> {
                   child: Text(
                     'Choose',
                     style: AppTextStyle.body.copyWith(
-                      color: AppColors.primaryBlue,
+                      color: AppColors.ink,
                       fontWeight: FontWeight.w600,
                     ),
                   ),

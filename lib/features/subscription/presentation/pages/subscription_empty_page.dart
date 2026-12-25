@@ -21,7 +21,7 @@ class SubscriptionEmptyPage extends StatelessWidget {
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                 decoration: BoxDecoration(
-                  color: Colors.blue[800],
+                  color: AppColors.inkSoft,
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Row(
@@ -80,14 +80,14 @@ class SubscriptionEmptyPage extends StatelessWidget {
                             ],
                           ),
                         ),
-                        const Icon(Icons.confirmation_number_outlined, color: AppColors.primaryBlue),
+                        const Icon(Icons.confirmation_number_outlined, color: AppColors.ink),
                       ],
                     ),
                     const SizedBox(height: 16),
                     AppButton(
                       text: 'Start Subscribing Now',
                       onPressed: () {},
-                      variant: AppButtonVariant.primaryBlue,
+                      variant: AppButtonVariant.primary,
                     ),
                   ],
                 ),

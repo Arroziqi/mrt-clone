@@ -63,7 +63,7 @@ class EventCard extends StatelessWidget {
                 Text(
                   category,
                   style: AppTextStyle.bodySmall.copyWith(
-                    color: AppColors.primaryGreen,
+                    color: AppColors.signal,
                     fontSize: 10,
                   ),
                 ),

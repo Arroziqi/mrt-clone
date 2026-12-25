@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../../../config/theme/app_colors.dart';
 
-/// MRT mascot with clock illustration for the Activity History empty state.
+/// Mascot with clock illustration for the Activity History empty state.
 class ActivityIllustration extends StatelessWidget {
   const ActivityIllustration({super.key});
 
@@ -18,7 +18,7 @@ class ActivityIllustration extends StatelessWidget {
             width: 150,
             height: 150,
             decoration: const BoxDecoration(
-              color: Color(0xFFDEEAF7),
+              color: AppColors.inkTint,
               shape: BoxShape.circle,
             ),
           ),
@@ -63,11 +63,11 @@ class _ClockWidget extends StatelessWidget {
       height: 70,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        border: Border.all(color: AppColors.primaryBlue, width: 3),
-        color: const Color(0xFFDEEAF7),
+        border: Border.all(color: AppColors.ink, width: 3),
+        color: AppColors.inkTint,
       ),
       child: const Center(
-        child: Icon(Icons.access_time, color: AppColors.primaryBlue, size: 40),
+        child: Icon(Icons.access_time, color: AppColors.ink, size: 40),
       ),
     );
   }
@@ -98,7 +98,7 @@ class _Mascot extends StatelessWidget {
           const SizedBox(height: 4),
           _Dot(const Color(0xFFD32F2F), 4),
           const SizedBox(height: 4),
-          Container(width: 32, height: 8, color: AppColors.primaryBlue),
+          Container(width: 32, height: 8, color: AppColors.ink),
         ],
       ),
     );
@@ -126,10 +126,10 @@ class _WarningTriangle extends StatelessWidget {
       width: 32,
       height: 32,
       decoration: BoxDecoration(
-        border: Border.all(color: AppColors.primaryBlue, width: 2),
+        border: Border.all(color: AppColors.ink, width: 2),
         borderRadius: BorderRadius.circular(4),
       ),
-      child: const Icon(Icons.warning_amber, color: AppColors.primaryBlue, size: 20),
+      child: const Icon(Icons.warning_amber, color: AppColors.ink, size: 20),
     );
   }
 }
@@ -137,6 +137,6 @@ class _WarningTriangle extends StatelessWidget {
 class _SmallTriangle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return const Icon(Icons.change_history, color: AppColors.primaryBlue, size: 18);
+    return const Icon(Icons.change_history, color: AppColors.ink, size: 18);
   }
 }

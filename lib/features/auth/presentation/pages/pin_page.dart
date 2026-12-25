@@ -136,7 +136,7 @@ class _PinPageState extends State<PinPage> {
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           color: isFilled
-                              ? AppColors.primaryBlue
+                              ? AppColors.ink
                               : const Color(0xFFE5E9F2),
                         ),
                       );
@@ -167,7 +167,7 @@ class _PinPageState extends State<PinPage> {
                     color: Colors.black.withValues(alpha: 0.15),
                     child: const Center(
                       child: CircularProgressIndicator(
-                        color: AppColors.primaryBlue,
+                        color: AppColors.ink,
                       ),
                     ),
                   ),

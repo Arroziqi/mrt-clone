@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lajur: a train ticketing app in Flutter and BLoC</title>
+<meta name="description" content="Search stations, check departures, buy a ticket with a voucher and see your history. A Flutter learning project with a live demo in the browser. Unofficial, sample data only.">
+<link rel="canonical" href="https://arroziqi.github.io/mrt-clone/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://arroziqi.github.io/mrt-clone/">
+<meta property="og:title" content="Lajur: a train ticketing app in Flutter and BLoC">
+<meta property="og:description" content="Try the live demo in your browser. Unofficial learning project with sample data and simulated payments.">
+<meta property="og:image" content="https://arroziqi.github.io/mrt-clone/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lajur, a train ticketing app in Flutter, shown on a phone next to a route line">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffc629">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preload" href="fonts/overpass-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<p class="notice"><strong>Unofficial learning project.</strong> Not affiliated with MRT Jakarta or any train operator. Tickets are not valid for travel.</p>
+
+<header class="hero" id="top">
+  <nav class="nav wrap" aria-label="Main">
+    <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#1b2432"/><path d="M11 8h3.6v16H11zM17.4 8H21v16h-3.6z" fill="#ffc629"/></svg>Lajur</a>
+    <ul>
+      <li><a href="#journey">The journey</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#architecture">Architecture</a></li>
+      <li><a href="#quality">Testing</a></li>
+    </ul>
+    <a class="nav-cta" href="https://github.com/Arroziqi/mrt-clone">Source on GitHub</a>
+  </nav>
+
+  <div class="hero-grid wrap">
+    <div class="hero-copy">
+      <h1>Buy the ticket before you reach the gate.</h1>
+      <p class="lede">Lajur is a train ticketing app built with Flutter and BLoC. Pick two stations, see the exact fare, use a voucher and keep the ticket on your phone.</p>
+      <p class="actions">
+        <a class="btn btn-primary" href="demo/">Open the demo full screen</a>
+        <a class="btn btn-quiet" href="#architecture">See how it is built</a>
+      </p>
+      <p class="fine">No sign-up. Sample data stays in your browser tab and payments are simulated.</p>
+      <div class="try">
+        <h2>Try this on the phone</h2>
+        <ol>
+          <li>Choose <b>Bukit Kenanga</b> to <b>Kota Tengah</b> and tap Buy Ticket.</li>
+          <li>Tap the <b>DISKON50</b> voucher and watch the total drop.</li>
+          <li>Simulate the payment, then find your ticket in the Ticket tab.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="phone-stage">
+      <div class="phone" id="phone">
+        <div class="screen">
+          <img src="poster.webp" width="360" height="720" alt="The app's home page with the ticket search form">
+          <a class="start" href="demo/" id="start"><span>Start the demo</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="rail" aria-hidden="true"></div>
+</header>
+
+<main id="main">
+  <section class="wrap problem">
+    <h2>A queue at the machine is time you do not have</h2>
+    <div class="prose">
+      <p>Buying a single ticket at a station means finding the machine, working out the fare and hoping the train has not left. The answers are simple, but they sit in different places: the map, the timetable and the price list.</p>
+      <p>This app puts them in one flow. The fare appears while you choose the destination, departures are one tap away, and an order you did not finish waits for you instead of disappearing.</p>
+    </div>
+  </section>
+
+  <section class="journey" id="journey">
+    <div class="wrap">
+      <h2>One line, five stops</h2>
+      <p class="section-lede">What happens between opening the app and holding a ticket.</p>
+      <ol class="line">
+        <li><h3>Search</h3><p>Find a station by name. Each destination already shows its fare.</p></li>
+        <li><h3>Price</h3><p>Passengers, round-trip and travel protection update the total at once.</p></li>
+        <li><h3>Voucher</h3><p>The code is checked against this order. A refusal says why.</p></li>
+        <li><h3>Pay</h3><p>The app opens an invoice and polls until it is paid or expired.</p></li>
+        <li><h3>Ride</h3><p>The ticket is active for 24 hours. The order moves to history.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap" id="features">
+    <h2>What is on the board</h2>
+    <div class="board" role="table" aria-label="Features">
+      <div class="row head" role="row"><span role="columnheader">Feature</span><span role="columnheader">What it does</span><span role="columnheader">Where in the demo</span></div>
+      <div class="row" role="row"><span role="cell">Departures</span><span role="cell">The next trains in both directions, with separate weekday and weekend timetables in Jakarta time.</span><span role="cell">Home, Schedule</span></div>
+      <div class="row" role="row"><span role="cell">Station search</span><span role="cell">Filters 16 stations as you type and shows the fare to each one.</span><span role="cell">Home, From or To</span></div>
+      <div class="row" role="row"><span role="cell">Vouchers</span><span role="cell">Percentage with a cap, flat amount, minimum order, usage limit and expiry.</span><span role="cell">Buy Ticket</span></div>
+      <div class="row" role="row"><span role="cell">Unpaid orders</span><span role="cell">Leave the checkout and the order stays under Pending Payment, ready to finish.</span><span role="cell">Ticket, Pay Now</span></div>
+      <div class="row" role="row"><span role="cell">History</span><span role="cell">Every order with its status and voucher, filtered by tab and loaded page by page.</span><span role="cell">Ticket, History</span></div>
+    </div>
+  </section>
+
+  <section class="arch" id="architecture">
+    <div class="wrap">
+      <h2>The demo changes one part of the track</h2>
+      <p class="section-lede">Widgets talk to BLoCs, BLoCs talk to repositories, and repositories make HTTP calls. The demo swaps only the last piece, so what you click is the same code that talks to the real API.</p>
+      <div class="track">
+        <ol class="trunk">
+          <li><b>Widgets</b><span>Pages and go_router</span></li>
+          <li><b>BLoC and Cubit</b><span>State for each feature</span></li>
+          <li><b>Repositories</b><span>Endpoints and JSON models</span></li>
+          <li><b>API client</b><span>Dio, with the token added</span></li>
+        </ol>
+        <div class="fork">
+          <div class="branch branch-api"><b>Normal build</b><span>Express API in TypeScript, MongoDB, Xendit invoices and webhooks</span></div>
+          <div class="branch branch-demo"><b>Demo build</b><span>An in-memory API with the same routes, fares, voucher rules and errors</span></div>
+        </div>
+      </div>
+
+      <h3>Who calls what</h3>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="State classes and API routes">
+        <table>
+          <thead><tr><th>State</th><th>Its job</th><th>API route</th></tr></thead>
+          <tbody>
+            <tr><td><code>AuthBloc</code></td><td>Session, profile, sign-out</td><td><code>/auth/login</code> <code>/users/me</code></td></tr>
+            <tr><td><code>ScheduleBloc</code></td><td>Departures for a station</td><td><code>/schedules/:stationId</code></td></tr>
+            <tr><td><code>VoucherCubit</code></td><td>Discount preview; ignores late answers</td><td><code>/vouchers/apply</code></td></tr>
+            <tr><td><code>PaymentCubit</code></td><td>Creates the order and invoice</td><td><code>/payments/create</code></td></tr>
+            <tr><td><code>TicketCubit</code></td><td>Active tickets and unpaid orders</td><td><code>/tickets/active</code> <code>/transactions/pending</code></td></tr>
+            <tr><td><code>ActivityCubit</code></td><td>Paginated, filtered history</td><td><code>/transactions</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="quality">
+    <h2>Real and simulated</h2>
+    <div class="split">
+      <div>
+        <h3>Same as the real app</h3>
+        <ul>
+          <li>Every screen, BLoC, repository and JSON model</li>
+          <li>Fare and voucher rules, copied from the backend</li>
+          <li>Payment status polling, including the expired case</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Simulated in the demo</h3>
+        <ul>
+          <li>The server: data lives in memory and resets when you reload</li>
+          <li>Sign-in: one sample account, no phone number or PIN</li>
+          <li>Payment: two buttons stand in for the payment page</li>
+          <li>The line, its stations, timetable and promos are fictional</li>
+        </ul>
+      </div>
+    </div>
+    <div class="testing">
+      <h3>Checked on every pull request</h3>
+      <p>Tests cover each BLoC, the demo's API rules, the requests sent to the real backend, and the full purchase in the running app. They run in both modes, and the Android build has to pass before the site is published.</p>
+      <p><a href="https://github.com/Arroziqi/mrt-clone/actions/workflows/ci.yml">See the latest runs</a></p>
+    </div>
+  </section>
+
+  <section class="source">
+    <div class="wrap">
+      <h2>Read the code</h2>
+      <div class="repos">
+        <a href="https://github.com/Arroziqi/mrt-clone"><b>mrt-clone</b><span>The app: Flutter, BLoC, go_router, Dio</span></a>
+        <a href="https://github.com/Arroziqi/mrt-clone-mern"><b>mrt-clone-mern</b><span>The backend: Express, TypeScript, MongoDB, Xendit</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Lajur is an unofficial learning project by <a href="https://github.com/Arroziqi">Arroziqi</a>. It is not affiliated with, endorsed by or connected to MRT Jakarta. Do not use it to plan a trip, and never enter a real PIN or card number.</p>
+</footer>
+<script src="demo-frame.js"></script>
+</body>
+</html>

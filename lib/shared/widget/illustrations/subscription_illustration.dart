@@ -61,7 +61,7 @@ class _SubscriptionIllustrationState extends State<SubscriptionIllustration>
               width: 160,
               height: 160,
               decoration: const BoxDecoration(
-                color: Color(0xFFDEEAF7),
+                color: AppColors.inkTint,
                 shape: BoxShape.circle,
               ),
             ),
@@ -108,7 +108,7 @@ class _SubscriptionCard extends StatelessWidget {
         border: Border.all(color: AppColors.border, width: 1.5),
         boxShadow: [
           BoxShadow(
-            color: AppColors.primaryBlue.withValues(alpha: 0.12),
+            color: AppColors.ink.withValues(alpha: 0.12),
             blurRadius: 16,
             offset: const Offset(0, 6),
           ),
@@ -122,12 +122,12 @@ class _SubscriptionCard extends StatelessWidget {
             width: 44,
             height: 44,
             decoration: BoxDecoration(
-              color: const Color(0xFFE8F0FB),
+              color: AppColors.inkTint,
               borderRadius: BorderRadius.circular(12),
             ),
             child: const Icon(
               Icons.card_membership_rounded,
-              color: AppColors.primaryBlue,
+              color: AppColors.ink,
               size: 26,
             ),
           ),
@@ -137,7 +137,7 @@ class _SubscriptionCard extends StatelessWidget {
             width: 60,
             height: 4,
             decoration: BoxDecoration(
-              color: AppColors.primaryBlue.withValues(alpha: 0.3),
+              color: AppColors.ink.withValues(alpha: 0.3),
               borderRadius: BorderRadius.circular(2),
             ),
           ),
@@ -146,7 +146,7 @@ class _SubscriptionCard extends StatelessWidget {
             width: 40,
             height: 4,
             decoration: BoxDecoration(
-              color: AppColors.primaryGreen.withValues(alpha: 0.3),
+              color: AppColors.signal.withValues(alpha: 0.3),
               borderRadius: BorderRadius.circular(2),
             ),
           ),
@@ -199,7 +199,7 @@ class _SmallMascot extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 2),
-          Container(width: 18, height: 5, color: AppColors.primaryBlue),
+          Container(width: 18, height: 5, color: AppColors.ink),
         ],
       ),
     );

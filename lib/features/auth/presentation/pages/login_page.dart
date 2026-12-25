@@ -6,6 +6,7 @@ import '../bloc/auth_state.dart';
 import '../../../../config/theme/app_colors.dart';
 import '../../../../config/theme/app_text_style.dart';
 import '../../../../shared/widget/illustrations/city_train_illustration.dart';
+import '../../../../shared/widget/brand_mark.dart';
 import '../widgets/login_form.dart';
 import '../widgets/social_login_button.dart';
 
@@ -46,30 +47,10 @@ class LoginPage extends StatelessWidget {
               children: [
                 const SizedBox(height: 48),
                 // Logo
-                Center(
-                  child: Column(
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text('M', style: AppTextStyle.headline.copyWith(color: AppColors.primaryBlue, fontSize: 40)),
-                          Text('R', style: AppTextStyle.headline.copyWith(color: AppColors.primaryBlue, fontSize: 40)),
-                          Text('T', style: AppTextStyle.headline.copyWith(color: AppColors.primaryGreen, fontSize: 40)),
-                          const SizedBox(width: 8),
-                          Text('jakarta', style: AppTextStyle.title.copyWith(color: AppColors.primaryBlue, fontWeight: FontWeight.w400)),
-                        ],
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        'increasing mobility, improving life quality',
-                        style: AppTextStyle.bodySmall.copyWith(color: AppColors.primaryBlue, fontSize: 10),
-                      ),
-                    ],
-                  ),
-                ),
+                const Center(child: BrandMark()),
                 const SizedBox(height: 48),
                 Text(
-                  'Login to MyMRTJ Account',
+                  'Log in to your account',
                   style: AppTextStyle.title.copyWith(fontWeight: FontWeight.w700),
                   textAlign: TextAlign.center,
                 ),
@@ -78,7 +59,7 @@ class LoginPage extends StatelessWidget {
                 const SizedBox(height: 32),
                 SocialLoginButton(onPressed: () {}),
                 const SizedBox(height: 48),
-                // Animated cityscape with MRT train
+                // Animated cityscape with a train
                 const ClipRRect(
                   borderRadius: BorderRadius.vertical(top: Radius.circular(12)),
                   child: CityTrainIllustration(height: 100),

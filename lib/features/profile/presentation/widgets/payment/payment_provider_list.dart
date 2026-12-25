@@ -1,20 +1,21 @@
 import 'package:flutter/material.dart';
+import '../../../../../config/theme/app_colors.dart';
 import 'payment_provider_tile.dart';
 
 /// Static list of e-wallet providers.
 const _eWalletProviders = [
-  PaymentProvider(name: 'AstraPay', iconColor: Color(0xFF1565C0), iconLetter: 'A'),
-  PaymentProvider(name: 'i.saku', iconColor: Color(0xFF0077B6), iconLetter: 'i'),
-  PaymentProvider(name: 'Kredivo', iconColor: Color(0xFF00897B), iconLetter: 'K'),
-  PaymentProvider(name: 'GoPay', iconColor: Color(0xFF00ACC1), iconLetter: 'G'),
-  PaymentProvider(name: 'Yup', iconColor: Color(0xFFE53935), iconLetter: 'Y'),
+  PaymentProvider(name: 'Wallet A', iconColor: AppColors.inkSoft, iconLetter: 'A'),
+  PaymentProvider(name: 'Wallet B', iconColor: Color(0xFF0077B6), iconLetter: 'B'),
+  PaymentProvider(name: 'Pay Later', iconColor: Color(0xFF00897B), iconLetter: 'P'),
+  PaymentProvider(name: 'Wallet C', iconColor: Color(0xFF00ACC1), iconLetter: 'C'),
+  PaymentProvider(name: 'Wallet D', iconColor: Color(0xFFE53935), iconLetter: 'D'),
 ];
 
 /// Static list of bank / credit card providers.
 const _bankProviders = [
-  PaymentProvider(name: 'BCA Virtual Account', iconColor: Color(0xFF0055B8), iconLetter: 'B'),
-  PaymentProvider(name: 'Mandiri Virtual Account', iconColor: Color(0xFF00796B), iconLetter: 'M'),
-  PaymentProvider(name: 'BNI Virtual Account', iconColor: Color(0xFFFF8F00), iconLetter: 'N'),
+  PaymentProvider(name: 'Bank A Virtual Account', iconColor: AppColors.inkSoft, iconLetter: 'A'),
+  PaymentProvider(name: 'Bank B Virtual Account', iconColor: Color(0xFF00796B), iconLetter: 'B'),
+  PaymentProvider(name: 'Bank C Virtual Account', iconColor: Color(0xFFFF8F00), iconLetter: 'C'),
 ];
 
 /// Renders the correct list of payment providers based on [tabIndex].

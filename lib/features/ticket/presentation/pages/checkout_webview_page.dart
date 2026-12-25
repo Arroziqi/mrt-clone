@@ -1,8 +1,12 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:webview_flutter/webview_flutter.dart';
+import '../../../../config/app_config.dart';
 import '../../../../config/theme/app_colors.dart';
 import '../../../../config/theme/app_text_style.dart';
+import '../../../../demo/demo_backend.dart';
+import '../../../../demo/demo_invoice_view.dart';
 import '../../../../shared/models/mrt_station.dart';
 import '../../data/repositories/payment_repository.dart';
 import 'payment_success_page.dart';
@@ -32,7 +36,7 @@ class CheckoutWebviewPage extends StatefulWidget {
 }
 
 class _CheckoutWebviewPageState extends State<CheckoutWebviewPage> {
-  late final WebViewController _controller;
+  WebViewController? _controller; // null in the demo, which has no hosted page
   Timer? _pollingTimer;
   bool _isCheckingStatus = false;
   bool _isLoadingWebView = true;
@@ -40,9 +44,14 @@ class _CheckoutWebviewPageState extends State<CheckoutWebviewPage> {
   @override
   void initState() {
     super.initState();
-    
-    // Initialize WebViewController
-    _controller = WebViewController()
+    if (!AppConfig.demoMode) _controller = _loadInvoice();
+
+    // Start transaction polling
+    _startPolling();
+  }
+
+  WebViewController _loadInvoice() {
+    return WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..setBackgroundColor(const Color(0x00000000))
       ..setNavigationDelegate(
@@ -69,9 +78,6 @@ class _CheckoutWebviewPageState extends State<CheckoutWebviewPage> {
         ),
       )
       ..loadRequest(Uri.parse(widget.invoiceUrl));
-
-    // Start transaction polling
-    _startPolling();
   }
 
   void _startPolling() {
@@ -166,6 +172,7 @@ class _CheckoutWebviewPageState extends State<CheckoutWebviewPage> {
 
   @override
   Widget build(BuildContext context) {
+    final controller = _controller;
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, result) async {
@@ -178,11 +185,11 @@ class _CheckoutWebviewPageState extends State<CheckoutWebviewPage> {
       child: Scaffold(
         backgroundColor: Colors.white,
         appBar: AppBar(
-          backgroundColor: AppColors.primaryBlue,
+          backgroundColor: AppColors.ink,
           foregroundColor: Colors.white,
           elevation: 0,
           title: Text(
-            'Checkout MRT Ticket',
+            'Checkout',
             style: AppTextStyle.title.copyWith(color: Colors.white, fontWeight: FontWeight.w700),
           ),
           centerTitle: false,
@@ -212,17 +219,19 @@ class _CheckoutWebviewPageState extends State<CheckoutWebviewPage> {
               ),
           ],
         ),
-        body: Stack(
-          children: [
-            WebViewWidget(controller: _controller),
-            if (_isLoadingWebView)
-              const Center(
-                child: CircularProgressIndicator(
-                  color: AppColors.primaryBlue,
-                ),
+        body: controller == null
+            ? DemoInvoiceView(backend: context.read<DemoBackend>(), orderId: widget.orderId)
+            : Stack(
+                children: [
+                  WebViewWidget(controller: controller),
+                  if (_isLoadingWebView)
+                    const Center(
+                      child: CircularProgressIndicator(
+                        color: AppColors.ink,
+                      ),
+                    ),
+                ],
               ),
-          ],
-        ),
       ),
     );
   }

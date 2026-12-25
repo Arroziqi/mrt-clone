@@ -14,8 +14,10 @@ import '../../features/profile/presentation/pages/help_page.dart';
 import '../../features/profile/presentation/pages/faq_page.dart';
 import '../../features/profile/presentation/pages/privacy_policy_page.dart';
 import '../../features/profile/presentation/pages/terms_page.dart';
+import '../../demo/demo_sign_in_page.dart';
 import '../../shared/models/mrt_station.dart';
 import '../../shared/widget/main_scaffold.dart';
+import '../app_config.dart';
 
 class AppRouter {
   static final router = GoRouter(
@@ -27,15 +29,16 @@ class AppRouter {
       ),
       GoRoute(
         path: '/login',
-        builder: (context, state) => const LoginPage(),
+        builder: (context, state) => AppConfig.demoMode ? const DemoSignInPage() : const LoginPage(),
       ),
       GoRoute(
         path: '/register',
-        builder: (context, state) => const RegisterPage(),
+        builder: (context, state) => AppConfig.demoMode ? const DemoSignInPage() : const RegisterPage(),
       ),
       GoRoute(
         path: '/pin',
         builder: (context, state) {
+          if (AppConfig.demoMode) return const DemoSignInPage();
           final isCreate = state.uri.queryParameters['isCreate'] == 'true';
           final extra = state.extra as Map<String, dynamic>?;
           return PinPage(

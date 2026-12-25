@@ -3,7 +3,7 @@ import '../../../../config/theme/app_colors.dart';
 import '../../../../config/theme/app_text_style.dart';
 import '../../../../shared/widget/illustrations/event_phone_illustration.dart';
 
-/// The big lifestyle/events tab-banner shown below MyMRTJ Menu.
+/// The big lifestyle/events tab-banner shown below the menu.
 /// Displays tabbed categories (Events, Banking, Entertainment) with a promo visual.
 class LifestyleBanner extends StatefulWidget {
   const LifestyleBanner({super.key});
@@ -22,9 +22,9 @@ class _LifestyleBannerState extends State<LifestyleBanner> {
       margin: const EdgeInsets.symmetric(horizontal: 16),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
-        color: Colors.red[700],
+        color: AppColors.signalDeep,
         gradient: const LinearGradient(
-          colors: [Color(0xFFB71C1C), Color(0xFFD32F2F)],
+          colors: [AppColors.signalDeep, AppColors.signal],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -54,7 +54,7 @@ class _LifestyleBannerState extends State<LifestyleBanner> {
                     child: Text(
                       _tabs[i],
                       style: AppTextStyle.bodySmall.copyWith(
-                        color: isSelected ? Colors.red[700] : Colors.white,
+                        color: isSelected ? AppColors.signalDeep : Colors.white,
                         fontWeight: FontWeight.w600,
                         fontSize: 12,
                       ),
@@ -74,7 +74,7 @@ class _LifestyleBannerState extends State<LifestyleBanner> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        '#JelajahiJakarta',
+                        'Explore the line',
                         style: AppTextStyle.title.copyWith(
                           color: Colors.white,
                           fontWeight: FontWeight.w900,
@@ -83,7 +83,7 @@ class _LifestyleBannerState extends State<LifestyleBanner> {
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        'Datang ke Berbagai Acara Seru Dengan Kemudahan Pembelian Tiket di Aplikasi MyMRTJ',
+                        'Find something to do near every station, then buy your ticket here.',
                         style: AppTextStyle.bodySmall.copyWith(
                           color: Colors.white.withValues(alpha: 0.85),
                           fontSize: 11,
@@ -93,11 +93,11 @@ class _LifestyleBannerState extends State<LifestyleBanner> {
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                         decoration: BoxDecoration(
-                          color: AppColors.primaryGreen,
+                          color: AppColors.ink,
                           borderRadius: BorderRadius.circular(20),
                         ),
                         child: Text(
-                          'Selengkapnya →',
+                          'Learn more →',
                           style: AppTextStyle.bodySmall.copyWith(
                             color: Colors.white,
                             fontWeight: FontWeight.w700,
@@ -119,7 +119,7 @@ class _LifestyleBannerState extends State<LifestyleBanner> {
             child: Row(
               children: [
                 Text(
-                  'View products and services from:',
+                  'Sample content for this learning project',
                   style: AppTextStyle.bodySmall.copyWith(
                     color: Colors.white.withValues(alpha: 0.75),
                     fontSize: 10,

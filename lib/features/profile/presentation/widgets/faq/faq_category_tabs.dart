@@ -29,14 +29,14 @@ class FaqCategoryTabs extends StatelessWidget {
               margin: const EdgeInsets.only(right: 10),
               padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
               decoration: BoxDecoration(
-                color: isSelected ? const Color(0xFFDEEAF7) : Colors.transparent,
+                color: isSelected ? AppColors.inkTint : Colors.transparent,
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Text(
                 faqCategories[i].label,
                 style: AppTextStyle.body.copyWith(
                   fontWeight: FontWeight.w600,
-                  color: isSelected ? AppColors.primaryBlue : AppColors.textSecondary,
+                  color: isSelected ? AppColors.ink : AppColors.textSecondary,
                 ),
               ),
             ),

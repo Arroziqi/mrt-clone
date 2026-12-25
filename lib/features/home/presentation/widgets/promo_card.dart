@@ -16,8 +16,8 @@ class PromoCard extends StatelessWidget {
     required this.title,
     required this.badge,
     this.badgeColor = Colors.white,
-    this.bgColor = const Color(0xFF1565C0),
-    this.bgColorEnd = const Color(0xFF0D47A1),
+    this.bgColor = AppColors.inkSoft,
+    this.bgColorEnd = AppColors.inkSoft,
   });
 
   @override
@@ -44,7 +44,7 @@ class PromoCard extends StatelessWidget {
               borderRadius: BorderRadius.circular(8),
             ),
             child: Text(
-              'MyMRTJ',
+              'Sample promo',
               style: AppTextStyle.bodySmall.copyWith(
                 color: Colors.white,
                 fontSize: 10,
@@ -75,11 +75,11 @@ class PromoCard extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
               decoration: BoxDecoration(
-                color: AppColors.primaryGreen,
+                color: AppColors.signal,
                 borderRadius: BorderRadius.circular(20),
               ),
               child: Text(
-                'Klik Di Sini',
+                'See details',
                 style: AppTextStyle.bodySmall.copyWith(
                   color: Colors.white,
                   fontWeight: FontWeight.w700,
